@@ -1,5 +1,5 @@
 import { cs } from "@backtickjs/core";
-import { shellURL } from "../links.js";
+import { backtickURL } from "../links.js";
 import { useColors } from "./look.js";
 import { assistants } from "./assistants.js";
 import type { Assistant } from "./assistants.js";
@@ -77,12 +77,12 @@ export const AccountSheet = cs`(props: {
   const navigation = $useNavigation();
   const signOut = () => {
     navigation.goBack();
-    $Linking.openURL($shellURL("sign-out"));
+    $Linking.openURL($backtickURL("sign-out"));
   };
-  // The shell asks first, deletes, and signs out.
+  // The Backtick app asks first, deletes, and signs out.
   const deleteAccount = () => {
     navigation.goBack();
-    $Linking.openURL($shellURL("delete-account"));
+    $Linking.openURL($backtickURL("delete-account"));
   };
   return (
     <>

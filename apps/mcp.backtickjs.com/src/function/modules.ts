@@ -1,5 +1,5 @@
 // What an app may import, on each side. On the phone, what it provides for
-// client imports: the shell's module map (`com.backtickjs.app/modules`). On the server,
+// client imports: the Backtick app's module map (`com.backtickjs.app/modules`). On the server,
 // the packages a release bundles. save_app refuses anything else
 // (diagnostics/unavailable-module.ts).
 import modules from "com.backtickjs.app/modules" with { type: "json" };
@@ -8,7 +8,7 @@ import sandbox from "../../sandbox/package.json" with { type: "json" };
 export const phoneModules: readonly string[] = Object.keys(modules);
 
 // Each phone module at its package's exact version: the sandbox pins the
-// shell's (sandbox/test/versions.test.ts), so an app is checked against what
+// Backtick app's (sandbox/test/versions.test.ts), so an app is checked against what
 // the phone runs.
 export const phoneVersions: Readonly<Record<string, string>> =
   Object.fromEntries(

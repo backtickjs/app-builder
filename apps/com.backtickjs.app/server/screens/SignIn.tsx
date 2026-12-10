@@ -1,5 +1,5 @@
 import { cs } from "@backtickjs/core";
-import { shellURL } from "../links.js";
+import { backtickURL } from "../links.js";
 import { Logo, useColors } from "../components/look.js";
 import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
 import {
@@ -80,7 +80,7 @@ const Continue = cs`(props: {
           backgroundColor: props.solid ? colors.ink : "transparent",
         },
       ]}
-      onPress={() => $Linking.openURL($shellURL(props.to))}
+      onPress={() => $Linking.openURL($backtickURL(props.to))}
     >
       {props.icon === "google" ? (
         <$GoogleG />
@@ -146,7 +146,7 @@ const Screen = cs`() => {
 // What a phone without a session sees, in backtickjs.com's look: the wordmark
 // above, and the ways to sign in below, within the thumb's reach. Google and
 // Apple (on an iPhone) are one tap; email opens Backtick's sign-in page.
-// Each is a shell link that opens the system's sign-in browser. Drawn on its
+// Each is a Backtick app link that opens the system's sign-in browser. Drawn on its
 // own, outside any navigator, so it provides its own insets.
 export function SignIn() {
   return cs`(

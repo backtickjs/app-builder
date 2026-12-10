@@ -6,8 +6,8 @@ import { it } from "node:test";
 // npm in the snapshot ignores pnpm's lockfile and takes the newest version a
 // range allows, so a range here drifts from what phones carry, and a screen
 // typed against the newer one is a 406 on every phone.
-it("names each of the phone's packages at the shell's exact version", () => {
-  // The shell's module map, each module at its package's installed version,
+it("names each of the phone's packages at the Backtick app's exact version", () => {
+  // The Backtick app's module map, each module at its package's installed version,
   // as its build writes it.
   const modules: Record<string, string> = JSON.parse(
     readFileSync(

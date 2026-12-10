@@ -2,7 +2,7 @@
 
 The Backtick app's own screens on the phone, at `https://app.backtickjs.com`: what the phone shows when no app is open. One of the hosts in `apps/` (see `apps/README.md`).
 
-The screens are written in [`apps/com.backtickjs.app/server`](../com.backtickjs.app/server), beside the phone app that shows them, in `client/` and `server/`. The shell builds them and exports them as `com.backtickjs.app/screens`, a workspace dependency of this folder, which only deploys them: `src/index.ts` is the Vercel Function, that server as it is.
+The screens are written in [`apps/com.backtickjs.app/server`](../com.backtickjs.app/server), beside the phone app that shows them, in `client/` and `server/`. The Backtick app builds them and exports them as `com.backtickjs.app/screens`, a workspace dependency of this folder, which only deploys them: `src/index.ts` is the Vercel Function, that server as it is.
 
 | Path | Screen                                                            |
 | ---- | ----------------------------------------------------------------- |
@@ -27,7 +27,7 @@ A Vercel project with this folder as its root directory, the domain `app.backtic
 
 It's the Vercel project `app-backtickjs-com`, linked from this folder. A push to `main` deploys it (see `apps/README.md`, Deploying). Vercel builds it from the repo's root, as a monorepo: the project's root directory is this folder, `vercel.json` installs the workspace (`pnpm install` at the root) and builds what this project depends on (`turbo run build --filter=<project>...`).
 
-`pnpm typecheck` checks it, against the shell's build (`pnpm build` in `apps/com.backtickjs.app`, which turbo runs first). To try a screen without the phone, send a request with the phone's modules:
+`pnpm typecheck` checks it, against the Backtick app's build (`pnpm build` in `apps/com.backtickjs.app`, which turbo runs first). To try a screen without the phone, send a request with the phone's modules:
 
 ```sh
 curl -H 'x-backtick-modules: {"react":"19.2.3","react/jsx-runtime":"19.2.3","react-native":"0.86.3","expo-router":"57.0.28","react-native-safe-area-context":"5.7.0"}' https://app.backtickjs.com/

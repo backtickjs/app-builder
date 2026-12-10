@@ -9,7 +9,7 @@ The Backtick app: the phone app and every host it talks to, one folder per host 
 | [`auth.backtickjs.com`](apps/auth.backtickjs.com) | `https://auth.backtickjs.com` | The Backtick app's sign-in: an OAuth 2.1 authorization server (PKCE, DPoP, tokens for one origin each) and the sign-in page.                                                                                        |
 | [`app.backtickjs.com`](apps/app.backtickjs.com)   | `https://app.backtickjs.com`  | The Backtick app's own screens on the phone (sign-in, the app list), from `com.backtickjs.app/server`.                                                                                                              |
 | [`backtickjs.app`](apps/backtickjs.app)           | `https://<id>.backtickjs.app` | Each app at its own host, a Cloudflare Worker: its screens for the phone, each from the app's release in an isolate of its own, and a page to open it for a browser. Users' code runs here, so it holds no secrets. |
-| [`com.backtickjs.app`](apps/com.backtickjs.app)   | the phone                     | The Backtick app on phones: a shell that shows every screen from those hosts. `client/` is the Expo app, `server/` its own screens.                                                                                 |
+| [`com.backtickjs.app`](apps/com.backtickjs.app)   | the phone                     | The Backtick app on phones: it shows every screen from those hosts. `client/` is the Expo app, `server/` its own screens.                                                                                           |
 
 A path on the phone is the path on the server: an app's `<Link href="/day">` is its `app.get("/day")`, fetched from `https://<id>.backtickjs.app/day`. The app is the host, never a prefix.
 

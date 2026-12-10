@@ -135,7 +135,7 @@ app.post("/apps/:id/delete", async (context) => {
 });
 
 // Deleting the user's account and everything Backtick keeps for it, now. A
-// POST the shell makes itself once the user confirms in its own alert (the
+// POST the Backtick app makes itself once the user confirms in its own alert (the
 // `delete-account` link), then signs the phone out.
 app.post("/account/delete", async (context) => {
   await deleteAccount(context.var.user);
