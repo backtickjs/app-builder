@@ -1,6 +1,6 @@
 # auth.backtickjs.com
 
-The Backtick app's sign-in, at `https://auth.backtickjs.com`: an OAuth 2.1 authorization server whose one client is the Backtick app. One of the hosts in `apps/` (see `apps/README.md`). It signs nothing for assistants: Claude and ChatGPT sign in through Supabase's own OAuth server, behind `mcp.backtickjs.com`.
+The Backtick app's sign-in, at `https://auth.backtickjs.com`: an OAuth 2.1 authorization server whose one client is the Backtick app. One of the hosts in `apps/` (see the root `README.md`). It signs nothing for assistants: Claude and ChatGPT sign in through Supabase's own OAuth server, behind `mcp.backtickjs.com`.
 
 | Standard                                       | Here                                                                                                                                                                                     |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ The tables (`authorization_codes`, `devices`, `dpop_proofs`) are in the Supabase
 
 ## Setting up
 
-A Vercel project with this folder as its root directory, the domain `auth.backtickjs.com`, and these variables. A push to `main` deploys it (see `apps/README.md`, Deploying).
+A Vercel project with this folder as its root directory, the domain `auth.backtickjs.com`, and these variables. A push to `main` deploys it (see the root `README.md`, Deploying).
 
 | Variable                     | What it is                                                                                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |

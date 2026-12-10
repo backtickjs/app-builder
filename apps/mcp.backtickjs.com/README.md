@@ -1,6 +1,6 @@
 # mcp.backtickjs.com
 
-The Backtick app's service, at `https://mcp.backtickjs.com`: the server behind the app builder. One of the hosts in `apps/` (see `apps/README.md`); the phone's home is `app.backtickjs.com`, and each app's own host is `<id>.backtickjs.app`. A chat app's model (Claude, ChatGPT) calls its MCP tools to make an app for the user's phone, writing Backtick.js code; this server type-checks the code in a sandbox and stores each clean version in Supabase. It's private and deploys to Vercel as the project `mcp-backtickjs-com`, linked from this folder.
+The Backtick app's service, at `https://mcp.backtickjs.com`: the server behind the app builder. One of the hosts in `apps/` (see the root `README.md`); the phone's home is `app.backtickjs.com`, and each app's own host is `<id>.backtickjs.app`. A chat app's model (Claude, ChatGPT) calls its MCP tools to make an app for the user's phone, writing Backtick.js code; this server type-checks the code in a sandbox and stores each clean version in Supabase. It's private and deploys to Vercel as the project `mcp-backtickjs-com`, linked from this folder.
 
 ## Where the code runs
 
@@ -115,7 +115,7 @@ The sandbox installs `@backtickjs/*` from npm, so a change to them or to `sandbo
    node --env-file=.env.local scripts/time.ts
    ```
 
-5. Commit `snapshot.json` with the change to `sandbox/` and its lockfile, and push: a push to `main` deploys the function (see `apps/README.md`, Deploying). A change to `sandbox/` without a new snapshot, or to its `package.json` without a new lockfile, fails `pnpm test`, so CI holds it back. Sandboxes from the old snapshot aren't reused, and time out on their own. A change that adds a package or a file belongs in a pull request first, whose preview tries it.
+5. Commit `snapshot.json` with the change to `sandbox/` and its lockfile, and push: a push to `main` deploys the function (see the root `README.md`, Deploying). A change to `sandbox/` without a new snapshot, or to its `package.json` without a new lockfile, fails `pnpm test`, so CI holds it back. Sandboxes from the old snapshot aren't reused, and time out on their own. A change that adds a package or a file belongs in a pull request first, whose preview tries it.
 
 6. Delete the previous snapshot once the new one has served for a while. Snapshots don't expire, and storage is billed.
 
