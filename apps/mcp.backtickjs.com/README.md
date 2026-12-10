@@ -15,7 +15,7 @@ Each user gets one sandbox, `build-<user>-<snapshot>`, made from a snapshot of t
 
 `web/` holds the one page people see here: the consent page, where a user allows an assistant. The website and the privacy policy are backtickjs.com's. They're Backtick.js scripts drawn with Solid, so `web/` has its own `package.json`, naming `@backtickjs/jsx-solid/plugin`, beside this package's React and Expo plugins for the apps. `pnpm build` compiles them with `tspc` into `web/dist/`, which Vercel runs before bundling the function; the function imports `web/dist/`, bundles each page on its first request, and serves it from memory after.
 
-`supabase/migrations/` holds the database's schema: `apps` (made by an app's first save, with its title) and `versions` (one per clean `save_app`, numbered from 1), and `checks` (one per `save_app`, with its errors and warnings; a failed check keeps the source it checked, and is deleted after 30 days).
+The database's schema is in `supabase/migrations/`, at the repo's root, shared with `auth.backtickjs.com` and `backtickjs.app`. Its tables for this service: `apps` (made by an app's first save, with its title) and `versions` (one per clean `save_app`, numbered from 1), and `checks` (one per `save_app`, with its errors and warnings; a failed check keeps the source it checked, and is deleted after 30 days).
 
 ## The tools
 
@@ -83,7 +83,7 @@ claude mcp add --transport http backtick http://localhost:3000
 
 ## Changing the schema
 
-Write a migration, then apply it:
+Write a migration, then apply it, from the repo's root:
 
 ```sh
 pnpm exec supabase migration new <name>
