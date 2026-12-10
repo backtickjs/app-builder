@@ -1,6 +1,6 @@
 // Writes `build/modules.json`, the module map's modules at their versions, for
-// `shell/modules`: data for servers that check apps against the phone, which
-// can't import `shell/runtime` (deploying it would bundle the phone's packages).
+// `com.backtickjs.app/modules`: data for servers that check apps against the phone, which
+// can't import `com.backtickjs.app/runtime` (deploying it would bundle the phone's packages).
 import { writeFileSync } from "node:fs";
 import { runtime } from "../build/client/runtime.js";
 

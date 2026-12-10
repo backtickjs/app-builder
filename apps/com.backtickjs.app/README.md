@@ -49,7 +49,7 @@ The shell is a workspace package too. `pnpm build` (`tsconfig.server.json`, with
 
 | Import          | What it is                                                                                                                                                                         |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shell/screens` | The Backtick app's own screens (`server/`), compiled: what `apps/app.backtickjs.com` serves                                                                                        |
-| `shell/runtime` | The shell's runtime (`client/runtime.ts`), read in Node without loading a module: its `modules` are what `apps/mcp.backtickjs.com` lets an app import, at the versions phones send |
+| `com.backtickjs.app/screens` | The Backtick app's own screens (`server/`), compiled: what `apps/app.backtickjs.com` serves                                                                                        |
+| `com.backtickjs.app/runtime` | The shell's runtime (`client/runtime.ts`), read in Node without loading a module: its `modules` are what `apps/mcp.backtickjs.com` lets an app import, at the versions phones send |
 
 Not `dist/`: that's where `eas update` exports the app. `pnpm typecheck` checks the client and the server.

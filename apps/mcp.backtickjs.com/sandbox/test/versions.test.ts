@@ -11,7 +11,7 @@ it("names each of the phone's packages at the shell's exact version", () => {
   // as its build writes it.
   const modules: Record<string, string> = JSON.parse(
     readFileSync(
-      join(import.meta.dirname, "../../../shell/build/modules.json"),
+      join(import.meta.dirname, "../../../com.backtickjs.app/build/modules.json"),
       "utf8",
     ),
   );

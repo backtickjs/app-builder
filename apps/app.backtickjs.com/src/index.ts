@@ -1,8 +1,8 @@
 // app.backtickjs.com's Vercel Function: Backtick's own screens on the phone,
-// the shell's server (`shell/screens`), at their own paths; and what lets only
+// the shell's server (`com.backtickjs.app/screens`), at their own paths; and what lets only
 // the Backtick app receive its sign-in, at `/signed-in`.
 import { Hono } from "hono";
-import { eraseDeletedApps, app as screens } from "shell/screens";
+import { eraseDeletedApps, app as screens } from "com.backtickjs.app/screens";
 
 const app = new Hono();
 
