@@ -1,0 +1,35 @@
+packages:
+  # One folder per host, and the phone app.
+  - "apps/*"
+  # Each user's sandbox, which the service installs on its own.
+  - "apps/mcp.backtickjs.com/sandbox"
+
+# `com.backtickjs.app` is named by version in the hosts that import its build.
+linkWorkspacePackages: true
+saveWorkspaceProtocol: false # `pnpm add` writes "^2.16.9", not "workspace:^"
+# `pnpm run` installs first by default, and under `turbo run clean` one
+# package's install re-links the others while they are being deleted.
+verifyDepsBeforeRun: false
+allowBuilds:
+  # Jest's file watcher, for `jest --watch`, which the phone app's tests don't
+  # use; its prebuilt binary comes as an optional package.
+  "@parcel/watcher": false
+  esbuild: true
+  # Cloudflare's Workers runtime, which `wrangler dev` runs: its install
+  # fetches the binary for this machine.
+  workerd: true
+packageExtensions:
+  # Its preset resolves react-native without depending on it, so the phone
+  # app's tests got whichever copy pnpm hoisted.
+  "@react-native/jest-preset":
+    peerDependencies:
+      react-native: "*"
+# `expo-updates` has `expo-dev-client` as an optional peer, which pnpm installs
+# anyway; prebuild then applies its plugin to the phone app, which doesn't use
+# it, adding the dev launcher's local network string to the store build.
+overrides:
+  "expo-updates>expo-dev-client": "-"
+# pnpm holds back versions published within its minimum release age; Backtick.js
+# releases are installed here right after they're published.
+minimumReleaseAgeExclude:
+  - "@backtickjs/*"

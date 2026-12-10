@@ -47,8 +47,8 @@ For iOS, run it with `EXPO_NO_CAPABILITY_SYNC=1`: the App ID's capabilities (Sig
 
 The shell is a workspace package too. `pnpm build` (`tsconfig.server.json`, with `tspc`) writes `build/`, which its `package.json` exports:
 
-| Import          | What it is                                                                                                                                                                         |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Import                       | What it is                                                                                                                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `com.backtickjs.app/screens` | The Backtick app's own screens (`server/`), compiled: what `apps/app.backtickjs.com` serves                                                                                        |
 | `com.backtickjs.app/runtime` | The shell's runtime (`client/runtime.ts`), read in Node without loading a module: its `modules` are what `apps/mcp.backtickjs.com` lets an app import, at the versions phones send |
 
