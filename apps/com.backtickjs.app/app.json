@@ -3,7 +3,7 @@
     "name": "Backtick",
     "slug": "backtick",
     "scheme": "backtick",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -97,7 +97,7 @@
     },
     "owner": "jbissons-team",
     "runtimeVersion": {
-      "policy": "fingerprint"
+      "policy": "appVersion"
     },
     "updates": {
       "url": "https://u.expo.dev/baed8ee5-a651-438c-999f-aff346fa0064"

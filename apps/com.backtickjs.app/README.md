@@ -35,7 +35,7 @@ The shell is its own app, built with EAS (`eas.json`). The profiles differ by th
 pnpm dlx eas-cli build -p ios --profile development
 ```
 
-A Debug build doesn't take updates; the others take EAS Update's `production` channel. EAS Update ships JavaScript changes to builds of the same runtime version on the same channel. The runtime version is Expo's fingerprint of the native side (`"policy": "fingerprint"` in `app.json`): native dependencies, the session module, config plugins and the native settings in `app.json`. A change to any of them gives the next build a new runtime version, and updates published after it reach only builds that have it; `eas fingerprint:compare` shows what changed.
+A Debug build doesn't take updates; the others take EAS Update's `production` channel. EAS Update ships JavaScript changes to builds of the same runtime version on the same channel. The runtime version is the app's version (`"policy": "appVersion"` in `app.json`, `expo.version`). A native change (a native library in `package.json`, a config plugin or native setting in `app.json`, the session module in `modules/`) needs a store build, so bump `expo.version` with it: updates published after reach only builds of the new version. Builds before 1.1.0 have Expo's fingerprint as their runtime version (iOS build 4 `de9db9dabbc3e4e119481a3b60e3ff9c56f47374`, Android build 7 `3357dc9d87b9497372858eec98ef039526d9f032`): an update reaches them only published with `expo.ios.runtimeVersion` and `expo.android.runtimeVersion` set to those, after `eas fingerprint:compare` against them shows no native change.
 
 A build signed by EAS is the only kind that can finish signing in: `app.backtickjs.com` vouches for EAS's certificate.
 

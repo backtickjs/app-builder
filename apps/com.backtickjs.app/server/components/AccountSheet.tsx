@@ -43,7 +43,7 @@ const styles = cs`$StyleSheet.create({
 
 // The Backtick app's version, for people: its version, and when the
 // update it runs was published. A tap copies what debugging needs: its
-// runtime version (EAS's fingerprint), its update, and the modules it
+// runtime version (its app version; a fingerprint before 1.1.0), its update, and the modules it
 // offers apps.
 // What the phone runs, for support: copied by a long press on the
 // avatar in the account sheet, never shown.
