@@ -41,12 +41,14 @@ const styles = cs`$StyleSheet.create({
   emailTitle: { fontSize: 17, fontWeight: "600" },
 })`;
 
-// The Backtick app's version, for people: its version, and when the
-// update it runs was published. A tap copies what debugging needs: its
-// runtime version (its app version; a fingerprint before 1.1.0), its update, and the modules it
-// offers apps.
-// What the phone runs, for support: copied by a long press on the
-// avatar in the account sheet, never shown.
+// The commit app.backtickjs.com was deployed from, which drew this sheet;
+// null off Vercel.
+const homeCommit = process.env.VERCEL_GIT_COMMIT_SHA ?? null;
+
+// What the phone runs, for support: copied by a long press on the avatar in
+// the account sheet, never shown. Its version and build, its runtime version
+// (its app version; a fingerprint before 1.1.0), its update, the modules it
+// offers apps, and the home's commit.
 export const copyDebugInfo = cs`(modules: Record<string, string>) => {
   const update = $Constants.manifest2;
   $impactAsync($ImpactFeedbackStyle.Light);
@@ -58,6 +60,7 @@ export const copyDebugInfo = cs`(modules: Record<string, string>) => {
         runtimeVersion: update?.runtimeVersion ?? null,
         update: update ? { id: update.id, createdAt: update.createdAt } : null,
         modules,
+        home: { commit: $homeCommit },
       },
       null,
       2,

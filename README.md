@@ -36,4 +36,6 @@ So `main` must always be safe to ship as it is:
 
 Vercel's settings for this live in each project: the connection, "skip unaffected projects" (`enableAffectedProjectsDeployments`) and the `CI` check.
 
+The skip is each host's `ignoreCommand` (its `vercel.json`): `turbo query affected` against the commit last deployed, or `HEAD^` for a deployment Vercel didn't start from a push, such as Create Deployment. So a manual deployment of a commit that didn't change the host is skipped; deploy a host by pushing a change to it, or to a root file for all of them.
+
 `backtickjs.app` deploys the same way from Cloudflare (Workers Builds on the Worker `backtickjs-app`): a push to `main` that changes its folder or the lockfile runs `pnpm run deploy` there. Unlike Vercel, Cloudflare doesn't wait for CI: the commit goes live as soon as Wrangler deploys it.
