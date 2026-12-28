@@ -2,9 +2,8 @@
 // file of its own named after it, from one parse of the app's file.
 import type ts from "typescript";
 import { unavailableModule } from "./unavailable-module.ts";
-import { unsupportedReanimatedApi } from "./unsupported-reanimated-api.ts";
 
-const rules = [unavailableModule, unsupportedReanimatedApi];
+const rules = [unavailableModule];
 
 // Every rule's errors for `source`, as tsc prints them.
 export function diagnose(
