@@ -1,20 +1,23 @@
 // What `new_app` hands the model: a working app, written as the model sees
 // it, to edit into what the user asked for.
 export const starter = `// A Backtick app:
-// 1. Import what the client provides \`with { backtick: "client" }\`.
-// 2. A splice \`$\` marks a server value crossing into a client script cs\`...\`
+// 1. Import what the phone provides in the \`prelude\`.
+// 2. A splice \`$\` marks a value of this file crossing into a client script cs\`...\`
 // 3. Use + over template literals: a backtick ends the client script.
 // 4. Navigate with React Navigation: each screen in App shows a route of this
 //    server, with <FetchedScreen>, and opens with StackActions.push.
 
 import { createRender } from "@backtickjs/bundler";
-import { cs, runtime } from "@backtickjs/core";
+import { prelude, runtime } from "@backtickjs/core";
 import { Hono } from "hono";
-import { Link, NavigationContainer, NavigationIndependentTree, StackActions } from "@react-navigation/native" with { backtick: "client" };
-import { createNativeStackNavigator } from "@react-navigation/native-stack" with { backtick: "client" };
-import { Suspense, use, useState, type ReactNode } from "react" with { backtick: "client" };
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from "react-native" with { backtick: "client" };
-import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
+
+const cs = prelude\`
+  import { Link, NavigationContainer, NavigationIndependentTree, StackActions } from "@react-navigation/native";
+  import { createNativeStackNavigator } from "@react-navigation/native-stack";
+  import { Suspense, use, useState, type ReactNode } from "react";
+  import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from "react-native";
+  import { useSafeAreaInsets } from "react-native-safe-area-context";
+\`;
 
 type Screens = { Recipes: undefined; Recipe: { id: string; name: string } };
 
@@ -33,32 +36,32 @@ const recipes: Recipe[] = [
   },
 ];
 
-const styles = cs\`$StyleSheet.create({
+const styles = cs\`StyleSheet.create({
   screen: { padding: 20, gap: 16 },
   text: { fontSize: 18 },
   link: { fontSize: 18, color: "#0a7ea4" },
 })\`;
 
-const Navigator = cs\`$createNativeStackNavigator<Screens>()\`;
+const Navigator = cs\`createNativeStackNavigator<Screens>()\`;
 
 const screens = cs\`new Map<string, Promise<ReactNode>>()\`;
 const FetchedScreen = cs\`({ id, url }: { id: string; url: string }) => {
   if (!$screens.has(id)) {
     $screens.set(id, $runtime.load<ReactNode>(url));
   }
-  return $use($screens.get(id)!);
+  return use($screens.get(id)!);
 }\`;
 
 const App = cs\`({ origin }: { origin: string }) => (
-  <$NavigationIndependentTree>
-    <$NavigationContainer>
+  <NavigationIndependentTree>
+    <NavigationContainer>
       <$Navigator.Navigator
         screenLayout={({ children }) => (
-          <$Suspense
-            fallback={<$ActivityIndicator style={{ flex: 1 }} />}
+          <Suspense
+            fallback={<ActivityIndicator style={{ flex: 1 }} />}
           >
             {children}
-          </$Suspense>
+          </Suspense>
         )}
         screenOptions={{
           headerStyle: { backgroundColor: "#fff" },
@@ -82,45 +85,45 @@ const App = cs\`({ origin }: { origin: string }) => (
           )}
         </$Navigator.Screen>
       </$Navigator.Navigator>
-    </$NavigationContainer>
-  </$NavigationIndependentTree>
+    </NavigationContainer>
+  </NavigationIndependentTree>
 )\`;
 
 const CookedButton = cs\`({ name }: { name: string }) => {
-  const [cooked, setCooked] = $useState(false);
+  const [cooked, setCooked] = useState(false);
   const title = cooked ? name + " cooked!" : "Mark as cooked";
-  return <$Button title={title} onPress={() => setCooked(!cooked)} />;
+  return <Button title={title} onPress={() => setCooked(!cooked)} />;
 }\`;
 
 // Below the header, clear of the home indicator and Android's navigation bar.
 const RecipeList = cs\`({ recipes }: { recipes: Recipe[] }) => {
-  const insets = $useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
   return (
-    <$ScrollView
+    <ScrollView
       contentContainerStyle={[$styles.screen, { paddingBottom: 20 + insets.bottom }]}
     >
       {recipes.map(({ id, name }) => (
-        <$Link
+        <Link
           key={id}
-          action={$StackActions.push("Recipe", { id, name })}
+          action={StackActions.push("Recipe", { id, name })}
           style={$styles.link}
         >
           {name}
-        </$Link>
+        </Link>
       ))}
-    </$ScrollView>
+    </ScrollView>
   );
 }\`;
 
 const RecipePage = cs\`({ recipe }: { recipe: Recipe }) => {
-  const insets = $useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
   return (
-    <$ScrollView
+    <ScrollView
       contentContainerStyle={[$styles.screen, { paddingBottom: 20 + insets.bottom }]}
     >
-      <$Text style={$styles.text}>{recipe.steps}</$Text>
+      <Text style={$styles.text}>{recipe.steps}</Text>
       <$CookedButton name={recipe.name} />
-    </$ScrollView>
+    </ScrollView>
   );
 }\`;
 

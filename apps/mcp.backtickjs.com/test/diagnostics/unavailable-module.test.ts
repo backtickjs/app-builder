@@ -16,14 +16,14 @@ describe("unavailable-module", () => {
     const errors = refusals(
       "App.tsx",
       [
-        'import { cs } from "@backtickjs/core";',
-        'import { WebView } from "react-native-webview" with { backtick: "client" };',
+        'import { prelude } from "@backtickjs/core";',
+        'const cs = prelude`import { WebView } from "react-native-webview";`;',
       ].join("\n"),
     );
     assert.equal(errors.length, 1);
     assert.match(
       errors[0]!,
-      /^App\.tsx\(2,25\): error: The phone doesn't provide "react-native-webview"\./,
+      /^App\.tsx\(2,44\): error: The phone doesn't provide "react-native-webview"\./,
     );
   });
 
@@ -49,8 +49,10 @@ describe("unavailable-module", () => {
         'import { Hono } from "hono";',
         'import { createRender } from "@backtickjs/bundler";',
         'import type { Mesh } from "three";',
-        'import { View } from "react-native" with { backtick: "client" };',
-        'import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable" with { backtick: "client" };',
+        "const cs = prelude`",
+        'import { View } from "react-native";',
+        'import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";',
+        "`;",
       ].join("\n"),
     );
     assert.deepEqual(errors, []);

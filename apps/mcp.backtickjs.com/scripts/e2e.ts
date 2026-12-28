@@ -118,11 +118,11 @@ const id =
       id: string;
     }
   ).id;
-const broken = starter.replace("$useState(false)", '$useState<boolean>("no")');
+const broken = starter.replace("useState(false)", 'useState<boolean>("no")');
 check(
   "a type error to save",
   broken !== starter,
-  "the starter still has $useState(false)",
+  "the starter still has useState(false)",
 );
 await tool(
   "save_app refuses a type error",
@@ -148,9 +148,7 @@ await tool(
   "update_app",
   {
     id,
-    edits: [
-      { old_str: "$useState(false)", new_str: '$useState<boolean>("no")' },
-    ],
+    edits: [{ old_str: "useState(false)", new_str: 'useState<boolean>("no")' }],
   },
   "error",
 );

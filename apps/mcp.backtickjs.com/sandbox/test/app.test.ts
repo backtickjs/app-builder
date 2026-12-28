@@ -9,7 +9,7 @@ import installed from "../installed-packages.json" with { type: "json" };
 import { positionOf, starter } from "./app.ts";
 
 // The starter, and the starter with a type error.
-const typo = starter.replace("$useState(false)", '$useState<boolean>("no")');
+const typo = starter.replace("useState(false)", 'useState<boolean>("no")');
 
 const root = join(import.meta.dirname, "..");
 
@@ -109,10 +109,14 @@ describe("a release", () => {
 
   it("answers 406 for a module the phone doesn't provide", async () => {
     const open = await release(
-      `import { isRunningInExpoGo } from "expo" with { backtick: "client" };\n` +
-        starter.replace(
+      starter
+        .replace(
+          "const cs = prelude`",
+          'const cs = prelude`\n  import { isRunningInExpoGo } from "expo";',
+        )
+        .replace(
           "const [cooked, setCooked]",
-          "$isRunningInExpoGo();\n  const [cooked, setCooked]",
+          "isRunningInExpoGo();\n  const [cooked, setCooked]",
         ),
       "release-import",
     );
@@ -120,7 +124,7 @@ describe("a release", () => {
     assert.equal(answer.status, 406);
     assert.equal(answer.headers.get("content-type"), "text/javascript");
     const refusal = await answer.text();
-    assert.match(refusal, /"ClientImportError"/);
+    assert.match(refusal, /"UnsupportedModuleError"/);
     assert.match(refusal, /expo/);
   });
 
@@ -139,7 +143,7 @@ describe("compile", () => {
       .statements.filter(ts.isImportDeclaration)
       .map(({ moduleSpecifier }) => (moduleSpecifier as ts.StringLiteral).text);
     assert.deepEqual([...new Set(imports)], ["node:async_hooks"]);
-    assert.match(code!, /ClientImportError/);
+    assert.match(code!, /UnsupportedModuleError/);
     // A guard against a dependency bundled by accident, not a platform limit.
     assert.ok(code!.length < 150_000, `${code!.length} bytes`);
   });

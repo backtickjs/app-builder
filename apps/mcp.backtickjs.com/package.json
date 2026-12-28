@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@backtickjs/bundler": "0.14.1",
+    "@backtickjs/compiler": "0.14.1",
     "@backtickjs/core": "0.14.1",
     "@backtickjs/jsx-solid": "0.14.1",
     "@backtickjs/tsc": "0.14.1",

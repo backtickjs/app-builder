@@ -2,11 +2,11 @@
 // can't use yet, Reanimated's APIs whose callback is always a worklet, as the
 // worklets plugin finds them (react-native-worklets 0.13.0, `plugin/index.js`,
 // its tables of functions whose arguments it workletizes). The plugin finds a
-// worklet by its callee's name, and a script reads each splice through a
-// thunk, so the callback stays a plain function, and the phone throws when the
-// UI thread calls it.
+// worklet by its callee's name, and a script reads each through its prelude,
+// so the callback stays a plain function, and the phone throws when the UI
+// thread calls it.
 import type ts from "typescript";
-import { errorAt, importsOf, isClientImport } from "./imports.ts";
+import { importsOf } from "./imports.ts";
 
 const modules = ["react-native-reanimated", "react-native-worklets"];
 
@@ -42,18 +42,18 @@ export function unsupportedReanimatedApi(
   ts: typeof import("typescript"),
   source: ts.SourceFile,
 ): string[] {
-  return importsOf(ts, source).flatMap((statement) => {
+  return importsOf(ts, source).flatMap(({ statement, client, errorAt }) => {
     const bindings = statement.importClause?.namedBindings;
     if (
       !modules.includes(statement.moduleSpecifier.text) ||
-      !isClientImport(ts, statement) ||
+      !client ||
       bindings === undefined
     ) {
       return [];
     }
     if (ts.isNamespaceImport(bindings)) {
       return [
-        `${errorAt(source, bindings)} Import the names you use from "${statement.moduleSpecifier.text}": ${workletApis.join(", ")} need a worklet, which an app's scripts can't have yet. ${instead}`,
+        `${errorAt(bindings)} Import the names you use from "${statement.moduleSpecifier.text}": ${workletApis.join(", ")} need a worklet, which an app's scripts can't have yet. ${instead}`,
       ];
     }
     return bindings.elements.flatMap((element) => {
@@ -61,7 +61,7 @@ export function unsupportedReanimatedApi(
       return element.isTypeOnly || !workletApis.includes(name)
         ? []
         : [
-            `${errorAt(source, element)} \`${name}\` needs a worklet, which an app's scripts can't have yet. ${instead}`,
+            `${errorAt(element)} \`${name}\` needs a worklet, which an app's scripts can't have yet. ${instead}`,
           ];
     });
   });

@@ -16,35 +16,37 @@ describe("unsupported-reanimated-api", () => {
     const errors = refusals(
       "App.tsx",
       [
+        "const cs = prelude`",
         "import Animated, { FadeIn, useSharedValue, withSpring, useAnimatedStyle, useDerivedValue as derived } from " +
-          '"react-native-reanimated" with { backtick: "client" };',
-        'import { runOnUI } from "react-native-worklets" with { backtick: "client" };',
+          '"react-native-reanimated";',
+        'import { runOnUI } from "react-native-worklets";',
+        "`;",
       ].join("\n"),
     );
     assert.equal(errors.length, 3);
     assert.match(
       errors[0]!,
-      /^App\.tsx\(1,56\): error: `useAnimatedStyle` needs a worklet, which an app's scripts can't have yet\. Animate with Reanimated's CSS animations/,
+      /^App\.tsx\(2,56\): error: `useAnimatedStyle` needs a worklet, which an app's scripts can't have yet\. Animate with Reanimated's CSS animations/,
     );
     assert.match(
       errors[1]!,
-      /^App\.tsx\(1,74\): error: `useDerivedValue` needs a worklet/,
+      /^App\.tsx\(2,74\): error: `useDerivedValue` needs a worklet/,
     );
     assert.match(
       errors[2]!,
-      /^App\.tsx\(2,10\): error: `runOnUI` needs a worklet/,
+      /^App\.tsx\(3,10\): error: `runOnUI` needs a worklet/,
     );
   });
 
   it("refuse a namespace import of Reanimated, which would reach its worklet APIs", async () => {
     const errors = refusals(
       "App.tsx",
-      'import * as Reanimated from "react-native-reanimated" with { backtick: "client" };',
+      'const cs = prelude`import * as Reanimated from "react-native-reanimated";`;',
     );
     assert.equal(errors.length, 1);
     assert.match(
       errors[0]!,
-      /^App\.tsx\(1,8\): error: Import the names you use from "react-native-reanimated": useAnimatedStyle, /,
+      /^App\.tsx\(1,27\): error: Import the names you use from "react-native-reanimated": useAnimatedStyle, /,
     );
   });
 });

@@ -513,6 +513,9 @@ importers:
       '@backtickjs/bundler':
         specifier: 0.14.1
         version: 0.14.1(typescript@6.0.3)
+      '@backtickjs/compiler':
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@backtickjs/core':
         specifier: 0.14.1
         version: 0.14.1(typescript@6.0.3)
@@ -578,26 +581,26 @@ importers:
   apps/mcp.backtickjs.com/sandbox:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.13.0
-        version: 0.13.0(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@backtickjs/compiler':
-        specifier: 0.13.0
-        version: 0.13.0(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.13.0
-        version: 0.13.0(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@backtickjs/expo':
-        specifier: 0.13.0
-        version: 0.13.0(expo@58.0.23)
+        specifier: 0.14.1
+        version: 0.14.1(expo@58.0.23)
       '@backtickjs/jsx-react-native':
-        specifier: 0.13.0
-        version: 0.13.0(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
       '@backtickjs/node-plugin':
-        specifier: 0.13.0
-        version: 0.13.0(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.13.0
-        version: 0.13.0(typescript@6.0.3)
+        specifier: 0.14.1
+        version: 0.14.1(typescript@6.0.3)
       '@expo/ui':
         specifier: 58.0.27
         version: 58.0.27(@babel/core@7.29.7)(expo@58.0.23)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -1348,25 +1351,11 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@backtickjs/bundler@0.13.0':
-    resolution: {integrity: sha512-m+dtvIyd+0kTH9VkUlD1BK4OPIRXmZcNA/r9gv443WL6nGGekicuJDpaK4JQEruH8ddaOX9WkePTmAUm+5CImQ==}
-
   '@backtickjs/bundler@0.14.1':
     resolution: {integrity: sha512-xoftCdqbWt6juTbYz6z9DmoR/6M7aRasgTkyDJF/hdNVQDa+HIc7Q+n/CEln2Z+IftCQnILcmjbq5Hmj/yEWMg==}
 
-  '@backtickjs/compiler@0.13.0':
-    resolution: {integrity: sha512-imot+Q8Gn9te6kl+mRFcjZx3All/FK1SD1ZfIfWa2HlCb6CCKZSSv+h0fn8Xi9TIzhB8P/uW6oXB239kEsjc/w==}
-    peerDependencies:
-      typescript: ^6.0.3
-
   '@backtickjs/compiler@0.14.1':
     resolution: {integrity: sha512-0q6cnmqPbBO7D7TSOvUQhcdgdTE/lPQJHFS8aHKuIKn65B3/Emx2o2nwdh+oDFNdDsRlHpo+1WrYo/WJB5iYtQ==}
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/core@0.13.0':
-    resolution: {integrity: sha512-hOE5/EgU3lbTg1BI6Hbx6scg+gVHdoxJoU1oWCHx9DZToESsmeM4urEKIy84gR6oWCOFx2WlEPq6xI6acvG7sw==}
-    hasBin: true
     peerDependencies:
       typescript: ^6.0.3
 
@@ -1376,25 +1365,13 @@ packages:
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/expo@0.13.0':
-    resolution: {integrity: sha512-uh1CSwlER9LnPSiqfyYAPpTMp19Nl9tIUbbbZQGBMwwzDRkeEYUq4zXRC1y9fLufBI0970IMARlfG8N0EpCzOA==}
-    peerDependencies:
-      expo: '*'
-
   '@backtickjs/expo@0.14.1':
     resolution: {integrity: sha512-c/gtWJmzOMVkCLBnlZRPHXwDVm1IlsVUxgxvgnzWf4jRv0WOFpeIAcHGGlCiryX2eFp7TVI9hKYGB2XoAv5A8A==}
     peerDependencies:
       expo: '*'
 
-  '@backtickjs/jsx-react-native@0.13.0':
-    resolution: {integrity: sha512-V+bESUdiYdIaGa/EzY6urmIhOEBRBGAlhzixarYM2GwR9WRg8+EpE42caRmW0Wxackiuc+zGdpkLn/Ff6q3mMA==}
-    peerDependencies:
-      '@types/react': ^19.2.18
-      react: ^19.2.3
-      typescript: ^6.0.3
-
-  '@backtickjs/jsx-react@0.13.0':
-    resolution: {integrity: sha512-55Gk4HBbONi5c5/KqJThPofxMgMektsTxI4zWUQ9bKxhGCqATt8WMeDIXKqz+B0tP6jTy38tB5qw2fCebmPZHQ==}
+  '@backtickjs/jsx-react-native@0.14.1':
+    resolution: {integrity: sha512-AB230kkpL9BbG5+HAltu34DyVlcowHxSvEPNAUVxlFLblHFyUMFadcyR/1Rk3TFnAYHTUri8308PsyvOG3TGBQ==}
     peerDependencies:
       '@types/react': ^19.2.18
       react: ^19.2.3
@@ -1412,18 +1389,8 @@ packages:
     peerDependencies:
       solid-js: ^1.9.14
 
-  '@backtickjs/language-plugin@0.13.0':
-    resolution: {integrity: sha512-cIFw392QIeCQcir7MkEq5r9KX671IZfhVk/MqRVWrpopJVomGBmxXN6YnbRuLJLrxB8b3z16OsYM3BJo+qxtpg==}
-    peerDependencies:
-      typescript: ^6.0.3
-
   '@backtickjs/language-plugin@0.14.1':
     resolution: {integrity: sha512-lAAvNSv/DEXKSixIS0RPh/DU2BG0bipQz3gQcaXs21K9vEliedM4gDSNDZGoagptUmQWPHQx96T53eosewOYhA==}
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/language-service@0.13.0':
-    resolution: {integrity: sha512-L7pVR6+uSbro1r7JgeiaFSHUmTThRR+AvnKW6yBK/kdU4GnmAg8tvTX5JdPzPRg8F6aTCtv8T8hlztjlbC3jrg==}
     peerDependencies:
       typescript: ^6.0.3
 
@@ -1432,8 +1399,8 @@ packages:
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/node-plugin@0.13.0':
-    resolution: {integrity: sha512-a9J2oBVtKpUpnYCOFiwOiBB+zznJynqwtpyp2VMiyJ7iM/o126sTwnCeLckJaoaygHXeFyp4GXQrOlt5A1s4bQ==}
+  '@backtickjs/node-plugin@0.14.1':
+    resolution: {integrity: sha512-Ln2xr9vfmaxVTh/hkt5YkmIU1+yZZ6Ilfl/mUjlVc1LwipLULXd4EaOx/r5Ti9IuIeXRZ+AXPBn7DM9v+XL+vw==}
     engines: {node: '>=22.15'}
     peerDependencies:
       typescript: ^6.0.3
@@ -1442,12 +1409,6 @@ packages:
     resolution: {integrity: sha512-o5FO/rlZVIhscSd+UMGrOUkENRgwlhLoaQvtuU0PQNrburHWlrh2v+KQyLyMs/byzsz6ZkfB3s/72r858BtdGA==}
     peerDependencies:
       prettier: ^3.0.0
-      typescript: ^6.0.3
-
-  '@backtickjs/tsc@0.13.0':
-    resolution: {integrity: sha512-qL2WHe1uYo1/npwf+J82Ly5dKomlsHcuJ0sBgankif2FBTfNp7knr3dZasRX63quc5Tn/LAvbqDL1OBYGzJ1PQ==}
-    hasBin: true
-    peerDependencies:
       typescript: ^6.0.3
 
   '@backtickjs/tsc@0.14.1':
@@ -7593,26 +7554,12 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@backtickjs/bundler@0.13.0(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/core': 0.13.0(typescript@6.0.3)
-      semver: 7.8.5
-    transitivePeerDependencies:
-      - typescript
-
   '@backtickjs/bundler@0.14.1(typescript@6.0.3)':
     dependencies:
       '@backtickjs/core': 0.14.1(typescript@6.0.3)
       semver: 7.8.5
     transitivePeerDependencies:
       - typescript
-
-  '@backtickjs/compiler@0.13.0(typescript@6.0.3)':
-    dependencies:
-      '@jridgewell/gen-mapping': 0.3.13
-      '@jridgewell/remapping': 2.3.5
-      '@jridgewell/trace-mapping': 0.3.31
-      typescript: 6.0.3
 
   '@backtickjs/compiler@0.14.1(typescript@6.0.3)':
     dependencies:
@@ -7621,33 +7568,18 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       typescript: 6.0.3
 
-  '@backtickjs/core@0.13.0(typescript@6.0.3)':
-    dependencies:
-      typescript: 6.0.3
-
   '@backtickjs/core@0.14.1(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
-
-  '@backtickjs/expo@0.13.0(expo@58.0.23)':
-    dependencies:
-      expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-webview@14.0.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
   '@backtickjs/expo@0.14.1(expo@58.0.23)':
     dependencies:
       expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-webview@14.0.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
-  '@backtickjs/jsx-react-native@0.13.0(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
+  '@backtickjs/jsx-react-native@0.14.1(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/core': 0.13.0(typescript@6.0.3)
-      '@backtickjs/jsx-react': 0.13.0(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
-      '@types/react': 19.3.0
-      react: 19.3.0
-      typescript: 6.0.3
-
-  '@backtickjs/jsx-react@0.13.0(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/core': 0.13.0(typescript@6.0.3)
+      '@backtickjs/core': 0.14.1(typescript@6.0.3)
+      '@backtickjs/jsx-react': 0.14.1(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
       '@types/react': 19.3.0
       react: 19.3.0
       typescript: 6.0.3
@@ -7669,22 +7601,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@backtickjs/language-plugin@0.13.0(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.13.0(typescript@6.0.3)
-      '@volar/language-core': 2.4.28
-      typescript: 6.0.3
-
   '@backtickjs/language-plugin@0.14.1(typescript@6.0.3)':
     dependencies:
       '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
-      '@volar/language-core': 2.4.28
-      typescript: 6.0.3
-
-  '@backtickjs/language-service@0.13.0(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.13.0(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.13.0(typescript@6.0.3)
       '@volar/language-core': 2.4.28
       typescript: 6.0.3
 
@@ -7695,23 +7614,15 @@ snapshots:
       '@volar/language-core': 2.4.28
       typescript: 6.0.3
 
-  '@backtickjs/node-plugin@0.13.0(typescript@6.0.3)':
+  '@backtickjs/node-plugin@0.14.1(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.13.0(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
       typescript: 6.0.3
 
   '@backtickjs/prettier-plugin@0.14.1(prettier@3.8.4)(typescript@6.0.3)':
     dependencies:
       '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
       prettier: 3.8.4
-      typescript: 6.0.3
-
-  '@backtickjs/tsc@0.13.0(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.13.0(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.13.0(typescript@6.0.3)
-      '@backtickjs/language-service': 0.13.0(typescript@6.0.3)
-      '@volar/typescript': 2.4.28
       typescript: 6.0.3
 
   '@backtickjs/tsc@0.14.1(typescript@6.0.3)':

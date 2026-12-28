@@ -7,7 +7,7 @@ import installed from "../installed-packages.json" with { type: "json" };
 import { positionOf, starter } from "./app.ts";
 
 // The starter, and the starter with a type error.
-const typo = starter.replace("$useState(false)", '$useState<boolean>("no")');
+const typo = starter.replace("useState(false)", 'useState<boolean>("no")');
 
 const root = join(import.meta.dirname, "..");
 
@@ -63,7 +63,7 @@ it("typechecks and checks over HTTP, file after file", async () => {
     );
     const checked = await post("check", { file: app });
     assert.deepEqual(checked.errors, []);
-    assert.match(checked.compiled, /ClientImportError/);
+    assert.match(checked.compiled, /UnsupportedModuleError/);
     // what it was built with, at the versions installed
     assert.equal(checked.packages.hono, installed.hono);
     assert.match(checked.packages["@backtickjs/core"], /^\d+\.\d+\.\d+$/);
