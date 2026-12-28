@@ -1,11 +1,9 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
-import {
-  Image,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { Image, StyleSheet, Text, View } from "react-native";
+`;
 
 // Who's signed in: the name and picture their sign-in gave, and the email.
 export type Account = {
@@ -14,7 +12,7 @@ export type Account = {
   picture: string | null;
 };
 
-const styles = cs`$StyleSheet.create({
+const styles = cs`StyleSheet.create({
   initial: { alignItems: "center", justifyContent: "center" },
 })`;
 
@@ -25,10 +23,10 @@ export const Avatar = cs`(props: { size: number; account: Account }) => {
   const round = { width: size, height: size, borderRadius: size / 2 };
   const picture = account.picture;
   return picture ? (
-    <$Image source={{ uri: picture }} style={round} />
+    <Image source={{ uri: picture }} style={round} />
   ) : (
-    <$View style={[round, $styles.initial, { backgroundColor: colors.line }]}>
-      <$Text
+    <View style={[round, $styles.initial, { backgroundColor: colors.line }]}>
+      <Text
         style={{
           color: colors.ink,
           fontSize: size * 0.42,
@@ -36,7 +34,7 @@ export const Avatar = cs`(props: { size: number; account: Account }) => {
         }}
       >
         {(account.name || account.email || "?").slice(0, 1).toUpperCase()}
-      </$Text>
-    </$View>
+      </Text>
+    </View>
   );
 }`;

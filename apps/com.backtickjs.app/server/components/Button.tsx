@@ -1,19 +1,17 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { ComponentProps } from "react";
 import type { Ionicons as Icons } from "@expo/vector-icons";
 import { useColors } from "./look.js";
-import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { Ionicons } from "@expo/vector-icons";
+  import { Pressable, StyleSheet, Text, View } from "react-native";
+`;
 
 // The icons a button can show: Ionicons', by name.
 type Icon = ComponentProps<typeof Icons>["name"];
 
-const styles = cs`$StyleSheet.create({
+const styles = cs`StyleSheet.create({
   button: {
     borderRadius: 999,
     paddingVertical: 15,
@@ -42,7 +40,7 @@ export const Button = cs`(props: {
     danger: colors.danger,
   }[kind];
   return (
-    <$Pressable
+    <Pressable
       disabled={disabled}
       style={[
         $styles.button,
@@ -53,18 +51,18 @@ export const Button = cs`(props: {
       onPress={onPress}
       accessibilityRole="button"
     >
-      <$View style={$styles.row}>
-        <$Text style={[$styles.label, { color }]}>{label}</$Text>
+      <View style={$styles.row}>
+        <Text style={[$styles.label, { color }]}>{label}</Text>
         {trailingIcon === undefined ? null : (
           // Says what the label already says: hidden from screen readers.
-          <$View
+          <View
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
           >
-            <$Ionicons name={trailingIcon} size={20} color={color} />
-          </$View>
+            <Ionicons name={trailingIcon} size={20} color={color} />
+          </View>
         )}
-      </$View>
-    </$Pressable>
+      </View>
+    </Pressable>
   );
 }`;

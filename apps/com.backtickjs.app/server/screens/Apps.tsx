@@ -1,4 +1,4 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { Logo, useColors } from "../components/look.js";
 import { useReloadScreen } from "./navigator.js";
 import { AppSheet } from "../components/AppSheet.js";
@@ -6,26 +6,22 @@ import { Avatar } from "../components/Avatar.js";
 import { Card } from "../components/Card.js";
 import type { App } from "../components/Card.js";
 import type { Account } from "../components/Avatar.js";
-import {
-  useCallback,
-  useState,
-  useTransition,
-} from "react" with { backtick: "client" };
-import {
-  StackActions,
-  useNavigation,
-} from "@react-navigation/native" with { backtick: "client" };
-import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
-import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
-} from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const cs = prelude`
+  import { useCallback, useState, useTransition } from "react";
+  import { StackActions, useNavigation } from "@react-navigation/native";
+  import { useSafeAreaInsets } from "react-native-safe-area-context";
+  import {
+    FlatList,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+    useWindowDimensions,
+  } from "react-native";
+`;
+
+const styles = cs`StyleSheet.create({
   // The insets are added where it's drawn, so content scrolls under the
   // status bar and ends clear of the gesture bar.
   list: { paddingHorizontal: 20, flexGrow: 1 },
@@ -68,20 +64,20 @@ const styles = cs`$StyleSheet.create({
 export const Apps = cs`(props: { apps: App[]; account: Account }) => {
   const { apps, account } = props;
   const colors = $useColors();
-  const insets = $useSafeAreaInsets();
-  const { width } = $useWindowDimensions();
-  const navigation = $useNavigation();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const navigation = useNavigation();
   const reload = $useReloadScreen();
   // Loads the apps again, in place: the spinner stays until the new ones
   // replace these.
-  const [refreshing, startRefresh] = $useTransition();
-  const refresh = $useCallback(() => startRefresh(() => reload()), [reload]);
-  const [selected, setSelected] = $useState<App | null>(null);
+  const [refreshing, startRefresh] = useTransition();
+  const refresh = useCallback(() => startRefresh(() => reload()), [reload]);
+  const [selected, setSelected] = useState<App | null>(null);
   // Two columns, 20 at the edges and 14 between.
   const cardWidth = Math.floor((width - 40 - 14) / 2);
   return (
     <>
-      <$FlatList
+      <FlatList
         // Below the status bar, so the refresh spinner shows there too.
         style={{ backgroundColor: colors.paper, marginTop: insets.top }}
         contentContainerStyle={[
@@ -95,42 +91,42 @@ export const Apps = cs`(props: { apps: App[]; account: Account }) => {
         data={apps}
         keyExtractor={(app) => app.id}
         ListHeaderComponent={
-          <$View style={$styles.header}>
-            <$View style={$styles.top}>
+          <View style={$styles.header}>
+            <View style={$styles.top}>
               <$Logo width={112} color={colors.ink} />
-              <$Pressable
+              <Pressable
                 onPress={() =>
-                  navigation.dispatch($StackActions.push("Account"))
+                  navigation.dispatch(StackActions.push("Account"))
                 }
                 hitSlop={10}
                 accessibilityLabel="Account"
               >
                 <$Avatar size={34} account={account} />
-              </$Pressable>
-            </$View>
-            <$View style={$styles.top}>
-              <$Text style={[$styles.heading, { color: colors.ink }]}>
+              </Pressable>
+            </View>
+            <View style={$styles.top}>
+              <Text style={[$styles.heading, { color: colors.ink }]}>
                 Your apps
-              </$Text>
-              <$Pressable
-                onPress={() => navigation.dispatch($StackActions.push("New"))}
+              </Text>
+              <Pressable
+                onPress={() => navigation.dispatch(StackActions.push("New"))}
                 style={[$styles.new, { backgroundColor: colors.ink }]}
                 accessibilityLabel="New app"
               >
-                <$Text style={[$styles.newLabel, { color: colors.paper }]}>
+                <Text style={[$styles.newLabel, { color: colors.paper }]}>
                   + New
-                </$Text>
-              </$Pressable>
-            </$View>
-          </$View>
+                </Text>
+              </Pressable>
+            </View>
+          </View>
         }
         // No apps yet: where to start.
         ListEmptyComponent={
-          <$View style={$styles.empty}>
-            <$Text style={[$styles.emptyText, { color: colors.muted }]}>
+          <View style={$styles.empty}>
+            <Text style={[$styles.emptyText, { color: colors.muted }]}>
               Tap + New to create your first app.
-            </$Text>
-          </$View>
+            </Text>
+          </View>
         }
         renderItem={({ item }) => (
           <$Card
@@ -148,7 +144,7 @@ export const Apps = cs`(props: { apps: App[]; account: Account }) => {
           onEdit={() => {
             setSelected(null);
             navigation.dispatch(
-              $StackActions.push("Edit", {
+              StackActions.push("Edit", {
                 id: selected.id,
                 title: selected.title,
               }),

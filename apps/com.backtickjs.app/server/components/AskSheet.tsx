@@ -1,21 +1,18 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
 import { assistants } from "./assistants.js";
 import type { Assistant } from "./assistants.js";
 import { Button } from "./Button.js";
 import { sheetStyles } from "./Sheet.js";
 import { Pulse } from "./Skeleton.js";
-import { useNavigation } from "@react-navigation/native" with { backtick: "client" };
-import { useState } from "react" with { backtick: "client" };
-import {
-  Linking,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const cs = prelude`
+  import { useNavigation } from "@react-navigation/native";
+  import { useState } from "react";
+  import { Linking, StyleSheet, Text, TextInput, View } from "react-native";
+`;
+
+const styles = cs`StyleSheet.create({
   idea: {
     flexShrink: 1,
     minHeight: 120,
@@ -44,17 +41,17 @@ export type Ask = { title: string; placeholder: string; prompt: string };
 // navigator draws the sheet.
 export const AskSheet = cs`(props: { ask: Ask; assistant: Assistant }) => {
   const { ask: what, assistant } = props;
-  const navigation = $useNavigation();
+  const navigation = useNavigation();
   const { name, chat } = $assistants[assistant];
   const colors = $useColors();
-  const [idea, setIdea] = $useState("");
+  const [idea, setIdea] = useState("");
   const ready = idea.trim().length > 0;
   return (
     <>
-      <$Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
+      <Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
         {what.title}
-      </$Text>
-      <$TextInput
+      </Text>
+      <TextInput
         value={idea}
         onChangeText={setIdea}
         placeholder={what.placeholder}
@@ -75,12 +72,10 @@ export const AskSheet = cs`(props: { ask: Ask; assistant: Assistant }) => {
         disabled={!ready}
         onPress={() => {
           navigation.goBack();
-          $Linking.openURL(
-            chat + encodeURIComponent(what.prompt + idea.trim()),
-          );
+          Linking.openURL(chat + encodeURIComponent(what.prompt + idea.trim()));
         }}
       />
-      <$Text style={[$styles.note, { color: colors.muted }]}>{$note}</$Text>
+      <Text style={[$styles.note, { color: colors.muted }]}>{$note}</Text>
     </>
   );
 }`;
@@ -92,11 +87,11 @@ export const AskSkeleton = cs`(props: { title: string }) => {
   const colors = $useColors();
   return (
     <>
-      <$Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
+      <Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
         {props.title}
-      </$Text>
+      </Text>
       <$Pulse>
-        <$View
+        <View
           style={[
             $styles.idea,
             { borderColor: colors.line, backgroundColor: colors.wash },
@@ -104,7 +99,7 @@ export const AskSkeleton = cs`(props: { title: string }) => {
         />
         <$Button label=" " kind="filled" disabled onPress={() => {}} />
       </$Pulse>
-      <$Text style={[$styles.note, { color: colors.muted }]}>{$note}</$Text>
+      <Text style={[$styles.note, { color: colors.muted }]}>{$note}</Text>
     </>
   );
 }`;

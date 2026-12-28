@@ -1,24 +1,18 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
 import { ago } from "./format.js";
-import { Image as Preview } from "expo-image" with { backtick: "client" };
-import { useCallback, useState } from "react" with { backtick: "client" };
-import {
-  StackActions,
-  useFocusEffect,
-  useNavigation,
-} from "@react-navigation/native" with { backtick: "client" };
-import {
-  impactAsync,
-  ImpactFeedbackStyle,
-} from "expo-haptics" with { backtick: "client" };
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { Image as Preview } from "expo-image";
+  import { useCallback, useState } from "react";
+  import {
+    StackActions,
+    useFocusEffect,
+    useNavigation,
+  } from "@react-navigation/native";
+  import { impactAsync, ImpactFeedbackStyle } from "expo-haptics";
+  import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+`;
 
 // One of the user's apps, as the home lists it.
 export type App = {
@@ -30,7 +24,7 @@ export type App = {
   screenshot: { uri: string; cacheKey: string };
 };
 
-const styles = cs`$StyleSheet.create({
+const styles = cs`StyleSheet.create({
   card: { marginBottom: 22 },
   shot: { borderRadius: 18, borderWidth: 1, overflow: "hidden" },
   caption: {
@@ -57,26 +51,24 @@ export const Card = cs`(props: {
   const colors = $useColors();
   // Sprung in under the finger; a band of light crosses the card if the
   // app takes a moment. It waits off the card for its delay.
-  const [scale] = $useState(() => new $Animated.Value(1));
-  const [opening, setOpening] = $useState<boolean>(false);
-  const navigation = $useNavigation();
+  const [scale] = useState(() => new Animated.Value(1));
+  const [opening, setOpening] = useState<boolean>(false);
+  const navigation = useNavigation();
   const height = Math.round(width * 1.9);
   const spring = (toValue: number, bounciness: number) =>
-    $Animated
-      .spring(scale, {
-        toValue,
-        bounciness,
-        speed: 40,
-        useNativeDriver: true,
-      })
-      .start();
+    Animated.spring(scale, {
+      toValue,
+      bounciness,
+      speed: 40,
+      useNativeDriver: true,
+    }).start();
   // Over as the app covers the home, not when it's back: a back swipe shows
   // the card before the home is on top again.
-  $useFocusEffect($useCallback(() => () => setOpening(false), []));
+  useFocusEffect(useCallback(() => () => setOpening(false), []));
   return (
-    <$View style={[$styles.card, { width }]}>
-      <$Animated.View style={{ transform: [{ scale }] }}>
-        <$Pressable
+    <View style={[$styles.card, { width }]}>
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Pressable
           style={[$styles.shot, { borderColor: colors.line, height }]}
           // One open at a time, however many taps.
           disabled={opening}
@@ -84,13 +76,13 @@ export const Card = cs`(props: {
           onPressOut={() => spring(1, 8)}
           onPress={() => {
             // On the tap, not the touch: a touch may be a scroll.
-            void $impactAsync($ImpactFeedbackStyle.Light);
+            void impactAsync(ImpactFeedbackStyle.Light);
             setOpening(true);
-            navigation.dispatch($StackActions.push("App", { appId: app.id }));
+            navigation.dispatch(StackActions.push("App", { appId: app.id }));
           }}
           onLongPress={onMore}
         >
-          <$Preview
+          <Preview
             source={app.screenshot}
             style={{ width: width - 2, height: height - 2 }}
             // A phone's screen, from the top, where an app's title is.
@@ -98,24 +90,24 @@ export const Card = cs`(props: {
             contentPosition="top"
             cachePolicy="memory-disk"
           />
-        </$Pressable>
-      </$Animated.View>
-      <$View style={$styles.caption}>
-        <$View style={{ flex: 1 }}>
-          <$Text
+        </Pressable>
+      </Animated.View>
+      <View style={$styles.caption}>
+        <View style={{ flex: 1 }}>
+          <Text
             numberOfLines={1}
             style={[$styles.title, { color: colors.ink }]}
           >
             {app.title}
-          </$Text>
-          <$Text style={[$styles.meta, { color: colors.muted }]}>
+          </Text>
+          <Text style={[$styles.meta, { color: colors.muted }]}>
             {"v" + app.version + " · " + $ago(app.savedAt)}
-          </$Text>
-        </$View>
-        <$Pressable onPress={onMore} hitSlop={12} accessibilityLabel="More">
-          <$Text style={[$styles.more, { color: colors.muted }]}>···</$Text>
-        </$Pressable>
-      </$View>
-    </$View>
+          </Text>
+        </View>
+        <Pressable onPress={onMore} hitSlop={12} accessibilityLabel="More">
+          <Text style={[$styles.more, { color: colors.muted }]}>···</Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }`;

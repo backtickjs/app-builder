@@ -1,16 +1,14 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { ReactNode } from "react";
 import { useColors } from "./look.js";
-import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import { Children, Fragment } from "react" with { backtick: "client" };
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const cs = prelude`
+  import { Ionicons } from "@expo/vector-icons";
+  import { Children, Fragment } from "react";
+  import { Pressable, StyleSheet, Text, View } from "react-native";
+`;
+
+const styles = cs`StyleSheet.create({
   menu: { marginBottom: 16 },
   // Further from the card above than from its own.
   title: {
@@ -46,15 +44,15 @@ export const Menu = cs`(props: {
   children: ReactNode;
 }) => {
   const colors = $useColors();
-  const items = $Children.toArray(props.children);
+  const items = Children.toArray(props.children);
   return (
-    <$View style={$styles.menu}>
+    <View style={$styles.menu}>
       {props.title === undefined ? null : (
-        <$Text style={[$styles.title, { color: colors.ink }]}>
+        <Text style={[$styles.title, { color: colors.ink }]}>
           {props.title}
-        </$Text>
+        </Text>
       )}
-      <$View
+      <View
         style={[
           $styles.card,
           { borderColor: colors.line, backgroundColor: colors.paper },
@@ -62,17 +60,17 @@ export const Menu = cs`(props: {
         accessibilityRole={props.accessibilityRole}
       >
         {items.map((item, index) => (
-          <$Fragment key={index}>
+          <Fragment key={index}>
             {index === 0 ? null : (
-              <$View
+              <View
                 style={[$styles.divider, { backgroundColor: colors.line }]}
               />
             )}
             {item}
-          </$Fragment>
+          </Fragment>
         ))}
-      </$View>
-    </$View>
+      </View>
+    </View>
   );
 }`;
 
@@ -94,8 +92,8 @@ export const MenuItem = cs`(props: {
   const { label, onPress, value, chevron, danger, leading, trailing } = props;
   const colors = $useColors();
   return (
-    <$View style={$styles.item}>
-      <$Pressable
+    <View style={$styles.item}>
+      <Pressable
         onPress={onPress}
         disabled={onPress === undefined}
         style={[$styles.press, { paddingRight: trailing ? 8 : 18 }]}
@@ -109,7 +107,7 @@ export const MenuItem = cs`(props: {
         }
       >
         {leading}
-        <$Text
+        <Text
           numberOfLines={1}
           style={[
             $styles.label,
@@ -117,17 +115,15 @@ export const MenuItem = cs`(props: {
           ]}
         >
           {label}
-        </$Text>
+        </Text>
         {value === undefined ? null : (
-          <$Text style={[$styles.value, { color: colors.muted }]}>
-            {value}
-          </$Text>
+          <Text style={[$styles.value, { color: colors.muted }]}>{value}</Text>
         )}
         {chevron ? (
-          <$Ionicons name="chevron-forward" size={18} color={colors.muted} />
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
         ) : null}
-      </$Pressable>
-      {trailing ? <$View style={$styles.trailing}>{trailing}</$View> : null}
-    </$View>
+      </Pressable>
+      {trailing ? <View style={$styles.trailing}>{trailing}</View> : null}
+    </View>
   );
 }`;

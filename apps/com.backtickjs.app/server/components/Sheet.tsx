@@ -1,16 +1,19 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
-import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-} from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const cs = prelude`
+  import { useSafeAreaInsets } from "react-native-safe-area-context";
+  import {
+    KeyboardAvoidingView,
+    Modal,
+    Platform,
+    Pressable,
+    StyleSheet,
+    View,
+  } from "react-native";
+`;
+
+const styles = cs`StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)" },
   sheet: {
     flexShrink: 1,
@@ -29,7 +32,7 @@ const styles = cs`$StyleSheet.create({
 })`;
 
 // What every sheet's text shares: its title, and a detail's line.
-export const sheetStyles = cs`$StyleSheet.create({
+export const sheetStyles = cs`StyleSheet.create({
   sheetTitle: {
     fontSize: 26,
     lineHeight: 30,
@@ -43,17 +46,17 @@ export const sheetStyles = cs`$StyleSheet.create({
 export const Sheet = cs`(props: { onClose: () => void; children: any }) => {
   const { onClose } = props;
   const colors = $useColors();
-  const insets = $useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
   return (
-    <$Modal visible transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       {/* Above the keyboard, for a sheet with a text field. */}
-      <$KeyboardAvoidingView
+      <KeyboardAvoidingView
         // Below the status bar, however high the keyboard pushes it.
         style={{ flex: 1, paddingTop: insets.top + 12 }}
-        behavior={$Platform.OS === "ios" ? "padding" : "height"}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <$Pressable style={$styles.backdrop} onPress={onClose} />
-        <$View
+        <Pressable style={$styles.backdrop} onPress={onClose} />
+        <View
           style={[
             $styles.sheet,
             {
@@ -62,10 +65,10 @@ export const Sheet = cs`(props: { onClose: () => void; children: any }) => {
             },
           ]}
         >
-          <$View style={[$styles.handle, { backgroundColor: colors.line }]} />
+          <View style={[$styles.handle, { backgroundColor: colors.line }]} />
           {props.children}
-        </$View>
-      </$KeyboardAvoidingView>
-    </$Modal>
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
   );
 }`;

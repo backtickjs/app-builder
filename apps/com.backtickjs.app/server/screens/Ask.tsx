@@ -1,22 +1,22 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { connectionsOf, failed, supabase } from "../account.js";
 import { AskSheet } from "../components/AskSheet.js";
 import type { Ask } from "../components/AskSheet.js";
 import type { Assistant } from "../components/assistants.js";
-import { useEffect } from "react" with { backtick: "client" };
-import {
-  StackActions,
-  useNavigation,
-} from "@react-navigation/native" with { backtick: "client" };
+
+const cs = prelude`
+  import { useEffect } from "react";
+  import { StackActions, useNavigation } from "@react-navigation/native";
+`;
 
 // Asking the user's assistant, in a sheet over the home. With none connected,
 // connecting one first, in its place.
 const AskScreen = cs`(props: { ask: Ask; assistant: Assistant | null }) => {
   const { ask, assistant } = props;
-  const navigation = $useNavigation();
-  $useEffect(() => {
+  const navigation = useNavigation();
+  useEffect(() => {
     if (assistant === null) {
-      navigation.dispatch($StackActions.replace("Assistants"));
+      navigation.dispatch(StackActions.replace("Assistants"));
     }
   }, [assistant, navigation]);
   if (assistant === null) {

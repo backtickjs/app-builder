@@ -2,25 +2,26 @@
 // sign in if needed, as the Backtick app does (Apple, Google, or a code sent
 // to an email), then allow or deny the host. Supabase adds `authorization_id`
 // to its URL.
-import { cs } from "@backtickjs/core";
-import { createClient } from "@supabase/supabase-js" with {
-  backtick: "client",
-};
-import { createSignal } from "solid-js" with { backtick: "client" };
+import { prelude } from "@backtickjs/core";
+
+const cs = prelude`
+  import { createClient } from "@supabase/supabase-js";
+  import { createSignal } from "solid-js";
+`;
 
 export const Consent = cs`(props: { url: string; publishableKey: string }) => {
-  const supabase = $createClient(props.url, props.publishableKey);
+  const supabase = createClient(props.url, props.publishableKey);
   const query = new URLSearchParams(window.location.search);
   const id = query.get("authorization_id");
-  const [message, setMessage] = $createSignal("Loading…");
-  const [error, setError] = $createSignal("");
-  const [step, setStep] = $createSignal<"loading" | "account" | "sign-in" | "email" | "code" | "asking">(
+  const [message, setMessage] = createSignal("Loading…");
+  const [error, setError] = createSignal("");
+  const [step, setStep] = createSignal<"loading" | "account" | "sign-in" | "email" | "code" | "asking">(
     "loading",
   );
-  const [email, setEmail] = $createSignal("");
+  const [email, setEmail] = createSignal("");
   // Who's signed in on this page, to confirm before anything else.
-  const [account, setAccount] = $createSignal("");
-  const [code, setCode] = $createSignal("");
+  const [account, setAccount] = createSignal("");
+  const [code, setCode] = createSignal("");
 
   // Supabase gives the request to the first account that reads it, and any
   // other is refused ("authorization not found"). So someone already signed

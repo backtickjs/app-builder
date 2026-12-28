@@ -1,22 +1,25 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { StyleProp, TextStyle } from "react-native";
 import { useColors } from "./look.js";
-import { useEffect, useState } from "react" with { backtick: "client" };
-import { Animated, Text } from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { useEffect, useState } from "react";
+  import { Animated, Text } from "react-native";
+`;
 
 // A skeleton's pulse: its shapes fade to faint and back while a sheet's
 // contents load.
 export const Pulse = cs`(props: { children: any }) => {
-  const [opacity] = $useState(() => new $Animated.Value(1));
-  $useEffect(() => {
-    const pulse = $Animated.loop(
-      $Animated.sequence([
-        $Animated.timing(opacity, {
+  const [opacity] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    const pulse = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, {
           toValue: 0.4,
           duration: 800,
           useNativeDriver: true,
         }),
-        $Animated.timing(opacity, {
+        Animated.timing(opacity, {
           toValue: 1,
           duration: 800,
           useNativeDriver: true,
@@ -26,7 +29,7 @@ export const Pulse = cs`(props: { children: any }) => {
     pulse.start();
     return () => pulse.stop();
   }, [opacity]);
-  return <$Animated.View style={{ opacity }}>{props.children}</$Animated.View>;
+  return <Animated.View style={{ opacity }}>{props.children}</Animated.View>;
 }`;
 
 // A line of text not yet in: a bar as tall as a line in `style`, the text's
@@ -37,7 +40,7 @@ export const Bone = cs`(props: {
 }) => {
   const colors = $useColors();
   return (
-    <$Text
+    <Text
       style={[
         props.style,
         {
@@ -50,6 +53,6 @@ export const Bone = cs`(props: {
       ]}
     >
       {" "}
-    </$Text>
+    </Text>
   );
 }`;

@@ -1,6 +1,9 @@
-import { cs } from "@backtickjs/core";
-import { useColorScheme } from "react-native" with { backtick: "client" };
-import { Path, Svg } from "react-native-svg" with { backtick: "client" };
+import { prelude } from "@backtickjs/core";
+
+const cs = prelude`
+  import { useColorScheme } from "react-native";
+  import { Path, Svg } from "react-native-svg";
+`;
 
 // backtickjs.com's look, for Backtick's own screens: its colours
 // (apps/backtickjs.com/src/styles.css) and its wordmark.
@@ -27,7 +30,7 @@ export const palette = {
 
 // The phone's palette, read where it's drawn.
 export const useColors = cs`() =>
-  $palette[$useColorScheme() === "dark" ? "dark" : "light"]`;
+  $palette[useColorScheme() === "dark" ? "dark" : "light"]`;
 
 // The wordmark, from apps/backtickjs.com/src/components/Logo.tsx: a width,
 // and the height follows its proportions.
@@ -38,13 +41,13 @@ const paths = [
 ];
 
 export const Logo = cs`(props: { width: number; color: string }) => (
-  <$Svg
+  <Svg
     width={props.width}
     height={Math.round((props.width * 38) / 279)}
     viewBox="0 0 279 38"
   >
     {$paths.map((d) => (
-      <$Path key={d.length} d={d} fill={props.color} />
+      <Path key={d.length} d={d} fill={props.color} />
     ))}
-  </$Svg>
+  </Svg>
 )`;

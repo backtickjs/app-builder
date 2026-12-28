@@ -1,35 +1,33 @@
-import { cs, runtime } from "@backtickjs/core";
+import { prelude, runtime } from "@backtickjs/core";
 import { useColors } from "../components/look.js";
 import { AccountSkeleton } from "../components/AccountSheet.js";
 import { AskSkeleton } from "../components/AskSheet.js";
 import { Failed } from "../components/Failed.js";
 import { Sheet } from "../components/Sheet.js";
-import {
-  NavigationContainer,
-  NavigationIndependentTree,
-  StackActions,
-  useNavigationContainerRef,
-  useRoute,
-} from "@react-navigation/native" with { backtick: "client" };
-import { createNativeStackNavigator } from "@react-navigation/native-stack" with { backtick: "client" };
-import {
-  Suspense,
-  use,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react" with { backtick: "client" };
-import { ErrorBoundary } from "react-error-boundary" with { backtick: "client" };
-import {
-  ActivityIndicator,
-  Dimensions,
-  Linking,
-  View,
-} from "react-native" with { backtick: "client" };
-import { captureScreen } from "react-native-view-shot" with { backtick: "client" };
-import { StatusBar } from "expo-status-bar" with { backtick: "client" };
+
+const cs = prelude`
+  import {
+    NavigationContainer,
+    NavigationIndependentTree,
+    StackActions,
+    useNavigationContainerRef,
+    useRoute,
+  } from "@react-navigation/native";
+  import { createNativeStackNavigator } from "@react-navigation/native-stack";
+  import {
+    Suspense,
+    use,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    type ReactNode,
+  } from "react";
+  import { ErrorBoundary } from "react-error-boundary";
+  import { ActivityIndicator, Dimensions, Linking, View } from "react-native";
+  import { captureScreen } from "react-native-view-shot";
+  import { StatusBar } from "expo-status-bar";
+`;
 
 type Screens = {
   Apps: undefined;
@@ -41,7 +39,7 @@ type Screens = {
   Account: undefined;
 };
 
-const Navigator = cs`$createNativeStackNavigator<Screens>()`;
+const Navigator = cs`createNativeStackNavigator<Screens>()`;
 
 const screens = cs`new Map<string, Promise<ReactNode>>()`;
 
@@ -55,8 +53,8 @@ const fetchScreen = cs`(url: string) =>
     .then((bundle) => $runtime.exec(bundle))`;
 
 const FetchedScreen = cs`({ id, url }: { id: string; url: string }) => {
-  const [, setFetches] = $useState(0);
-  $useEffect(() => {
+  const [, setFetches] = useState(0);
+  useEffect(() => {
     $refetches.set(id, () => {
       $screens.set(id, $fetchScreen(url));
       setFetches((fetches) => fetches + 1);
@@ -66,15 +64,15 @@ const FetchedScreen = cs`({ id, url }: { id: string; url: string }) => {
   if (!$screens.has(id)) {
     $screens.set(id, $fetchScreen(url));
   }
-  return $use($screens.get(id)!);
+  return use($screens.get(id)!);
 }`;
 
 // A screen's way to fetch itself again, and only itself. In a transition, the
 // screen stays until the new one is drawn; outside one, its spinner shows
 // meanwhile.
 export const useReloadScreen = cs`() => {
-  const { key } = $useRoute();
-  return $useCallback(() => $refetches.get(key)?.(), [key]);
+  const { key } = useRoute();
+  return useCallback(() => $refetches.get(key)?.(), [key]);
 }`;
 
 // An app, as the phone opens it: its `/`, with a runtime of its own, so no
@@ -91,8 +89,8 @@ const openApp = cs`async (appId: string): Promise<ReactNode> => {
 // first touch, before it changes anything, or once it has had a moment to
 // draw. Once per open; a capture that fails is only logged.
 const savePreview = cs`async (origin: string, appId: string) => {
-  const { width, height } = $Dimensions.get("window");
-  const base64 = await $captureScreen({
+  const { width, height } = Dimensions.get("window");
+  const base64 = await captureScreen({
     format: "jpg",
     quality: 0.8,
     width: 540,
@@ -122,9 +120,9 @@ const AppScreen = cs`({
   if (!$screens.has(id)) {
     $screens.set(id, $openApp(appId));
   }
-  const screen = $use($screens.get(id)!);
-  const captured = $useRef(false);
-  const capture = $useCallback(() => {
+  const screen = use($screens.get(id)!);
+  const captured = useRef(false);
+  const capture = useCallback(() => {
     if (captured.current) {
       return;
     }
@@ -133,21 +131,21 @@ const AppScreen = cs`({
       console.warn("Saving the preview failed:", error),
     );
   }, [origin, appId]);
-  $useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(capture, 2000);
     return () => clearTimeout(timer);
   }, [capture]);
   return (
-    <$View style={{ flex: 1 }} onTouchStartCapture={capture}>
+    <View style={{ flex: 1 }} onTouchStartCapture={capture}>
       {screen}
-    </$View>
+    </View>
   );
 }`;
 
 // A route's screen as it loads: `fallback` until it's in, and why it failed,
 // with Try again, if it didn't.
 const Loaded = cs`(props: { id: string; fallback: any; children: any }) => (
-  <$ErrorBoundary
+  <ErrorBoundary
     fallbackRender={({ error, resetErrorBoundary }) => (
       <$Failed
         error={error}
@@ -158,8 +156,8 @@ const Loaded = cs`(props: { id: string; fallback: any; children: any }) => (
       />
     )}
   >
-    <$Suspense fallback={props.fallback}>{props.children}</$Suspense>
-  </$ErrorBoundary>
+    <Suspense fallback={props.fallback}>{props.children}</Suspense>
+  </ErrorBoundary>
 )`;
 
 // A sheet's route: the sheet slides in at once, with `skeleton` in it until
@@ -192,8 +190,8 @@ const appIdOf = cs`(url: string): string | undefined => {
 // into the phone naming an app opens it over the apps, one at a time.
 export const HomeNavigator = cs`({ origin }: { origin: string }) => {
   const colors = $useColors();
-  const navigation = $useNavigationContainerRef<Screens>();
-  const follow = $useCallback(
+  const navigation = useNavigationContainerRef<Screens>();
+  const follow = useCallback(
     (url: string | null | undefined) => {
       const appId = url ? $appIdOf(url) : undefined;
       if (appId !== undefined && navigation.isReady()) {
@@ -205,25 +203,25 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
     },
     [navigation],
   );
-  $useEffect(() => {
-    const subscription = $Linking.addEventListener("url", ({ url }) =>
+  useEffect(() => {
+    const subscription = Linking.addEventListener("url", ({ url }) =>
       follow(url),
     );
     return () => subscription.remove();
   }, [follow]);
   return (
-    <$View style={{ flex: 1, backgroundColor: colors.paper }}>
-      <$StatusBar style="auto" />
-      <$NavigationIndependentTree>
-        <$NavigationContainer
+    <View style={{ flex: 1, backgroundColor: colors.paper }}>
+      <StatusBar style="auto" />
+      <NavigationIndependentTree>
+        <NavigationContainer
           ref={navigation}
-          onReady={() => void $Linking.getInitialURL().then(follow)}
+          onReady={() => void Linking.getInitialURL().then(follow)}
         >
           <$Navigator.Navigator
             screenLayout={({ route, children }) => (
               <$Loaded
                 id={route.key}
-                fallback={<$ActivityIndicator style={{ flex: 1 }} />}
+                fallback={<ActivityIndicator style={{ flex: 1 }} />}
               >
                 {children}
               </$Loaded>
@@ -335,8 +333,8 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
               )}
             </$Navigator.Screen>
           </$Navigator.Navigator>
-        </$NavigationContainer>
-      </$NavigationIndependentTree>
-    </$View>
+        </NavigationContainer>
+      </NavigationIndependentTree>
+    </View>
   );
 }`;

@@ -1,23 +1,26 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
 import { Button } from "./Button.js";
-import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import { setStringAsync } from "expo-clipboard" with { backtick: "client" };
-import { useEffect, useState } from "react" with { backtick: "client" };
-import {
-  AccessibilityInfo,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { Ionicons } from "@expo/vector-icons";
+  import { setStringAsync } from "expo-clipboard";
+  import { useEffect, useState } from "react";
+  import {
+    AccessibilityInfo,
+    Platform,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+  } from "react-native";
+`;
 
 // Said first, and to screen readers as the view appears.
 const headline = "Something went wrong";
 
-const styles = cs`$StyleSheet.create({
+const styles = cs`StyleSheet.create({
   // In the middle of whatever holds it, a screen or a sheet, and scrolling
   // when large text makes it taller.
   failed: {
@@ -56,7 +59,7 @@ const styles = cs`$StyleSheet.create({
   message: {
     fontSize: 13,
     lineHeight: 18,
-    fontFamily: $Platform.select({ ios: "Menlo", default: "monospace" }),
+    fontFamily: Platform.select({ ios: "Menlo", default: "monospace" }),
   },
 })`;
 
@@ -64,65 +67,62 @@ const styles = cs`$StyleSheet.create({
 // Try again, and what went wrong behind Details, to copy.
 export const Failed = cs`(props: { error: unknown; retry: () => void }) => {
   const colors = $useColors();
-  const [open, setOpen] = $useState(false);
+  const [open, setOpen] = useState(false);
   const details =
     props.error instanceof Error
       ? props.error.name + ": " + props.error.message
       : String(props.error);
-  $useEffect(() => {
-    $AccessibilityInfo.announceForAccessibility($headline);
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility($headline);
   }, []);
   return (
-    <$ScrollView contentContainerStyle={$styles.failed}>
-      <$View
+    <ScrollView contentContainerStyle={$styles.failed}>
+      <View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <$Ionicons name="alert-circle-outline" size={44} color={colors.muted} />
-      </$View>
-      <$Text
+        <Ionicons name="alert-circle-outline" size={44} color={colors.muted} />
+      </View>
+      <Text
         accessibilityRole="header"
         style={[$styles.headline, { color: colors.ink }]}
       >
         {$headline}
-      </$Text>
-      <$Text style={[$styles.body, { color: colors.muted }]}>
+      </Text>
+      <Text style={[$styles.body, { color: colors.muted }]}>
         This didn't load. Check your connection, or try again in a moment.
-      </$Text>
-      <$View style={$styles.actions}>
+      </Text>
+      <View style={$styles.actions}>
         <$Button label="Try again" kind="filled" onPress={props.retry} />
-        <$Pressable
+        <Pressable
           onPress={() => setOpen((shown) => !shown)}
           style={$styles.toggle}
           accessibilityRole="button"
         >
-          <$Text style={[$styles.toggleLabel, { color: colors.muted }]}>
+          <Text style={[$styles.toggleLabel, { color: colors.muted }]}>
             {open ? "Hide details" : "Details"}
-          </$Text>
-        </$Pressable>
+          </Text>
+        </Pressable>
         {open ? (
           <>
-            <$ScrollView
+            <ScrollView
               style={[
                 $styles.details,
                 { borderColor: colors.line, backgroundColor: colors.wash },
               ]}
             >
-              <$Text
-                selectable
-                style={[$styles.message, { color: colors.ink }]}
-              >
+              <Text selectable style={[$styles.message, { color: colors.ink }]}>
                 {details}
-              </$Text>
-            </$ScrollView>
+              </Text>
+            </ScrollView>
             <$Button
               label="Copy"
               kind="outlined"
-              onPress={() => void $setStringAsync(details)}
+              onPress={() => void setStringAsync(details)}
             />
           </>
         ) : null}
-      </$View>
-    </$ScrollView>
+      </View>
+    </ScrollView>
   );
 }`;

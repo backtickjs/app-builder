@@ -1,4 +1,4 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { connectionsOf } from "../account.js";
 import { assistantIds, assistants } from "../components/assistants.js";
 import type { Assistant } from "../components/assistants.js";
@@ -6,24 +6,27 @@ import { ConnectSheet } from "../components/ConnectSheet.js";
 import { Menu, MenuItem } from "../components/Menu.js";
 import { useColors } from "../components/look.js";
 import { useReloadScreen } from "./navigator.js";
-import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import { selectionAsync } from "expo-haptics" with { backtick: "client" };
-import { useFocusEffect } from "@react-navigation/native" with { backtick: "client" };
-import { useCallback, useState } from "react" with { backtick: "client" };
-import {
-  Alert,
-  AppState,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
+
+const cs = prelude`
+  import { Ionicons } from "@expo/vector-icons";
+  import { selectionAsync } from "expo-haptics";
+  import { useFocusEffect } from "@react-navigation/native";
+  import { useCallback, useState } from "react";
+  import {
+    Alert,
+    AppState,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+  } from "react-native";
+`;
 
 // The home's own origin, where the screen's requests go.
 const home = process.env.BACKTICK_HOME_ORIGIN!;
 
-const styles = cs`$StyleSheet.create({
+const styles = cs`StyleSheet.create({
   screen: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
   heading: {
     fontSize: 40,
@@ -61,27 +64,27 @@ const AssistantsScreen = cs`(props: {
   // server, and back as it was if that fails. Not loaded again, so it
   // doesn't flash; a load that answers differently (after connecting or
   // disconnecting) starts over from the server's, by the screen's key.
-  const [assistant, setAssistant] = $useState(props.assistant);
+  const [assistant, setAssistant] = useState(props.assistant);
   const choose = async (id: Assistant) => {
     const before = assistant;
     setAssistant(id);
-    void $selectionAsync();
+    void selectionAsync();
     const response = await fetch($home + "/assistants/" + id + "/choose", {
       method: "POST",
     }).catch(() => null);
     if (response === null || !response.ok) {
       setAssistant(before);
-      $Alert.alert("Couldn't choose " + $assistants[id].name, "Try again.");
+      Alert.alert("Couldn't choose " + $assistants[id].name, "Try again.");
     }
   };
-  const [connectingTo, setConnectingTo] = $useState<Assistant | null>(null);
+  const [connectingTo, setConnectingTo] = useState<Assistant | null>(null);
   // Back in Backtick while this screen is on top, from an assistant a connect
   // sheet sent the user to or anywhere else: load again, which reads any new
   // connection.
-  $useFocusEffect(
-    $useCallback(() => {
-      let last = $AppState.currentState;
-      const subscription = $AppState.addEventListener("change", (state) => {
+  useFocusEffect(
+    useCallback(() => {
+      let last = AppState.currentState;
+      const subscription = AppState.addEventListener("change", (state) => {
         if (last === "background" && state === "active") {
           reload();
         }
@@ -94,7 +97,7 @@ const AssistantsScreen = cs`(props: {
   // failure says so, and changes nothing.
   const disconnect = (id: Assistant) => {
     const { name } = $assistants[id];
-    $Alert.alert("Disconnect " + name + "?", undefined, [
+    Alert.alert("Disconnect " + name + "?", undefined, [
       { text: "Cancel", style: "cancel" },
       {
         text: "Disconnect",
@@ -105,7 +108,7 @@ const AssistantsScreen = cs`(props: {
             { method: "POST" },
           ).catch(() => null);
           if (response === null || !response.ok) {
-            $Alert.alert("Couldn't disconnect " + name, "Try again.");
+            Alert.alert("Couldn't disconnect " + name, "Try again.");
             return;
           }
           reload();
@@ -123,9 +126,9 @@ const AssistantsScreen = cs`(props: {
           key={id}
           label={name}
           // Where its radio will be, so the names line up.
-          leading={<$View style={$styles.noRadio} />}
+          leading={<View style={$styles.noRadio} />}
           trailing={
-            <$Pressable
+            <Pressable
               onPress={() => setConnectingTo(id)}
               style={[
                 $styles.pill,
@@ -134,10 +137,10 @@ const AssistantsScreen = cs`(props: {
               accessibilityRole="button"
               accessibilityLabel={"Connect " + name}
             >
-              <$Text style={[$styles.pillLabel, { color: colors.paper }]}>
+              <Text style={[$styles.pillLabel, { color: colors.paper }]}>
                 Connect
-              </$Text>
-            </$Pressable>
+              </Text>
+            </Pressable>
           }
         />
       );
@@ -155,36 +158,36 @@ const AssistantsScreen = cs`(props: {
         accessibilityRole="radio"
         checked={chosen}
         leading={
-          <$Ionicons
+          <Ionicons
             name={chosen ? "radio-button-on" : "radio-button-off"}
             size={22}
             color={chosen ? colors.ink : colors.muted}
           />
         }
         trailing={
-          <$Pressable
+          <Pressable
             onPress={() => disconnect(id)}
             style={[$styles.pill, { borderColor: colors.line }]}
             accessibilityRole="button"
             accessibilityLabel={"Disconnect " + name}
           >
-            <$Text style={[$styles.pillLabel, { color: colors.ink }]}>
+            <Text style={[$styles.pillLabel, { color: colors.ink }]}>
               Disconnect
-            </$Text>
-          </$Pressable>
+            </Text>
+          </Pressable>
         }
       />
     );
   };
   return (
-    <$ScrollView contentContainerStyle={$styles.screen}>
-      <$Text style={[$styles.heading, { color: colors.ink }]}>
+    <ScrollView contentContainerStyle={$styles.screen}>
+      <Text style={[$styles.heading, { color: colors.ink }]}>
         Your assistants
-      </$Text>
+      </Text>
       {connected.length === 0 ? (
-        <$Text style={[$styles.lede, { color: colors.muted }]}>
+        <Text style={[$styles.lede, { color: colors.muted }]}>
           Connect one to create apps.
-        </$Text>
+        </Text>
       ) : null}
       {connected.length === 0 ? null : (
         // One of them is chosen, for screen readers too.
@@ -201,7 +204,7 @@ const AssistantsScreen = cs`(props: {
           onClose={() => setConnectingTo(null)}
         />
       )}
-    </$ScrollView>
+    </ScrollView>
   );
 }`;
 

@@ -1,22 +1,25 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "./look.js";
 import { assistants } from "./assistants.js";
 import type { Assistant } from "./assistants.js";
 import { Button } from "./Button.js";
 import { Sheet, sheetStyles } from "./Sheet.js";
-import { useState } from "react" with { backtick: "client" };
-import { setStringAsync } from "expo-clipboard" with { backtick: "client" };
-import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import {
-  Linking,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const cs = prelude`
+  import { useState } from "react";
+  import { setStringAsync } from "expo-clipboard";
+  import { Ionicons } from "@expo/vector-icons";
+  import {
+    Linking,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+  } from "react-native";
+`;
+
+const styles = cs`StyleSheet.create({
   steps: { gap: 18, marginTop: 22, marginBottom: 26 },
   step: { flexDirection: "row", gap: 12 },
   stepNumber: {
@@ -41,7 +44,7 @@ const styles = cs`$StyleSheet.create({
   // iOS has no font named monospace.
   serverUrl: {
     flex: 1,
-    fontFamily: $Platform.select({ ios: "Menlo", default: "monospace" }),
+    fontFamily: Platform.select({ ios: "Menlo", default: "monospace" }),
     fontSize: 14,
   },
   copy: { padding: 8 },
@@ -56,31 +59,31 @@ export const ConnectSheet = cs`(props: {
   const { assistant, onClose } = props;
   const { name, connect, steps } = $assistants[assistant];
   const colors = $useColors();
-  const [copied, setCopied] = $useState(false);
+  const [copied, setCopied] = useState(false);
   return (
     <$Sheet onClose={onClose}>
-      <$Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
+      <Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
         {"Connect the Backtick app to " + name}
-      </$Text>
-      <$View style={$styles.steps}>
+      </Text>
+      <View style={$styles.steps}>
         {steps.map(({ text, copy }, index) => (
-          <$View key={text} style={$styles.step}>
-            <$View
+          <View key={text} style={$styles.step}>
+            <View
               style={[$styles.stepNumber, { backgroundColor: colors.wash }]}
             >
-              <$Text style={[$styles.stepDigit, { color: colors.ink }]}>
+              <Text style={[$styles.stepDigit, { color: colors.ink }]}>
                 {index + 1}
-              </$Text>
-            </$View>
-            <$View style={{ flex: 1, gap: 8 }}>
-              <$Text style={[$styles.stepText, { color: colors.ink }]}>
+              </Text>
+            </View>
+            <View style={{ flex: 1, gap: 8 }}>
+              <Text style={[$styles.stepText, { color: colors.ink }]}>
                 {text}
-              </$Text>
+              </Text>
               {copy === undefined ? null : (
                 // Tapped, it's copied, for the assistant's form.
-                <$Pressable
+                <Pressable
                   onPress={async () => {
-                    await $setStringAsync(copy);
+                    await setStringAsync(copy);
                     setCopied(true);
                     setTimeout(() => setCopied(false), 2000);
                   }}
@@ -93,26 +96,26 @@ export const ConnectSheet = cs`(props: {
                   ]}
                   accessibilityLabel={"Copy " + copy}
                 >
-                  <$Text
+                  <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
                     minimumFontScale={0.75}
                     style={[$styles.serverUrl, { color: colors.ink }]}
                   >
                     {copy}
-                  </$Text>
-                  <$Ionicons
+                  </Text>
+                  <Ionicons
                     name={copied ? "checkmark" : "copy-outline"}
                     size={20}
                     color={colors.muted}
                     style={$styles.copy}
                   />
-                </$Pressable>
+                </Pressable>
               )}
-            </$View>
-          </$View>
+            </View>
+          </View>
         ))}
-      </$View>
+      </View>
       <$Button
         label={"Open " + name}
         kind="filled"
@@ -120,7 +123,7 @@ export const ConnectSheet = cs`(props: {
         trailingIcon="open-outline"
         onPress={() => {
           onClose();
-          $Linking.openURL(connect);
+          Linking.openURL(connect);
         }}
       />
     </$Sheet>
