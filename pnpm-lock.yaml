@@ -54,17 +54,17 @@ importers:
   apps/auth.backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/jsx-solid':
-        specifier: 0.14.1
-        version: 0.14.1(solid-js@1.9.17)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(solid-js@1.9.17)(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@hono/node-server':
         specifier: ^2.1.4
         version: 2.1.4(hono@4.13.13)
@@ -88,8 +88,8 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/tspatch-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(ts-patch@4.0.1)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(ts-patch@4.0.1)(typescript@6.0.3)
       esbuild:
         specifier: 0.28.0
         version: 0.28.0
@@ -113,8 +113,8 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(prettier@3.8.4)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(prettier@3.8.4)(typescript@6.0.3)
       '@cloudflare/workers-types':
         specifier: 5.20261018.1
         version: 5.20261018.1
@@ -134,14 +134,14 @@ importers:
   apps/backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/jsx-solid':
-        specifier: 0.14.1
-        version: 0.14.1(solid-js@1.9.17)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(solid-js@1.9.17)(typescript@6.0.3)
       '@tailwindcss/node':
         specifier: ^4.3.3
         version: 4.3.3
@@ -162,14 +162,14 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(prettier@3.8.4)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(prettier@3.8.4)(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/tspatch-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(ts-patch@4.0.1)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(ts-patch@4.0.1)(typescript@6.0.3)
       '@hono/node-server':
         specifier: ^2.1.4
         version: 2.1.4(hono@4.13.13)
@@ -189,17 +189,17 @@ importers:
   apps/com.backtickjs.app:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/expo':
-        specifier: 0.14.1
-        version: 0.14.1(expo@58.0.23)
+        specifier: 0.14.3
+        version: 0.14.3(expo@58.0.23)
       '@backtickjs/jsx-react':
-        specifier: 0.14.1
-        version: 0.14.1(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
       '@expo/ui':
         specifier: ~58.0.27
         version: 58.0.27(@babel/core@7.29.7)(expo@58.0.23)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -478,14 +478,14 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(prettier@3.8.4)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(prettier@3.8.4)(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/tspatch-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(ts-patch@4.0.1)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(ts-patch@4.0.1)(typescript@6.0.3)
       '@testing-library/react-native':
         specifier: 14.1.0
         version: 14.1.0(jest@30.5.2(@types/node@25.9.1))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(test-renderer@1.3.0(@types/react@19.3.0)(react@19.3.0))
@@ -511,20 +511,20 @@ importers:
   apps/mcp.backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/compiler':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/jsx-solid':
-        specifier: 0.14.1
-        version: 0.14.1(solid-js@1.9.17)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(solid-js@1.9.17)(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.14.1
-        version: 0.14.1(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@hono/node-server':
         specifier: ^2.1.4
         version: 2.1.4(hono@4.13.13)
@@ -569,8 +569,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@backtickjs/tspatch-plugin':
-        specifier: 0.14.1
-        version: 0.14.1(ts-patch@4.0.1)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(ts-patch@4.0.1)(typescript@6.0.3)
       '@types/qrcode':
         specifier: ^1.5.6
         version: 1.5.6
@@ -581,26 +581,26 @@ importers:
   apps/mcp.backtickjs.com/sandbox:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.14.2
-        version: 0.14.2(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/compiler':
-        specifier: 0.14.2
-        version: 0.14.2(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/core':
-        specifier: 0.14.2
-        version: 0.14.2(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/expo':
-        specifier: 0.14.2
-        version: 0.14.2(expo@58.0.23)
+        specifier: 0.14.3
+        version: 0.14.3(expo@58.0.23)
       '@backtickjs/jsx-react':
-        specifier: 0.14.2
-        version: 0.14.2(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
       '@backtickjs/node-plugin':
-        specifier: 0.14.2
-        version: 0.14.2(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@backtickjs/tsc':
-        specifier: 0.14.2
-        version: 0.14.2(typescript@6.0.3)
+        specifier: 0.14.3
+        version: 0.14.3(typescript@6.0.3)
       '@expo/ui':
         specifier: 58.0.27
         version: 58.0.27(@babel/core@7.29.7)(expo@58.0.23)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -1351,109 +1351,67 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@backtickjs/bundler@0.14.1':
-    resolution: {integrity: sha512-xoftCdqbWt6juTbYz6z9DmoR/6M7aRasgTkyDJF/hdNVQDa+HIc7Q+n/CEln2Z+IftCQnILcmjbq5Hmj/yEWMg==}
+  '@backtickjs/bundler@0.14.3':
+    resolution: {integrity: sha512-UrD5VQUhORq7zv4SiQapRwr3KaNf+Z4v4ypnHvHf8Rd7jq/ONH3jcZGsXtsChcl1N0dMKUUvjdYoP8JijTfO/g==}
 
-  '@backtickjs/bundler@0.14.2':
-    resolution: {integrity: sha512-1gLP1DlDj5SM7u0pJbLVdk+AAiIYMQrOKsXl1jDbY4ZYAVDZOiwmkOugBVe/w4h1pui5TsEUKx/vS+X/MGY1fQ==}
-
-  '@backtickjs/compiler@0.14.1':
-    resolution: {integrity: sha512-0q6cnmqPbBO7D7TSOvUQhcdgdTE/lPQJHFS8aHKuIKn65B3/Emx2o2nwdh+oDFNdDsRlHpo+1WrYo/WJB5iYtQ==}
+  '@backtickjs/compiler@0.14.3':
+    resolution: {integrity: sha512-EbR/J4y1qbRSfCMTtEfNLxBVi5vJZ3uURSSMpsm4buiGSt47jiMbewrb1/AHqaiOsvz5bPdhZpJGH2UfYnLebw==}
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/compiler@0.14.2':
-    resolution: {integrity: sha512-F0cDj0A6Gcb8Nush/MNHNBTNXiAmZap3r97lL8GA8WAVcRvN3/DHk4t11QiLzoEKmnbbA89WHG0pf1D31humOQ==}
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/core@0.14.1':
-    resolution: {integrity: sha512-+EnI0eVzjGGv3eKngrshQhiDgdHdrzmXI3Uxhc5mAvIXu1vO83ZavDeCmiKPS/z3FKr4RniZIEKj8gEmtoCBTg==}
+  '@backtickjs/core@0.14.3':
+    resolution: {integrity: sha512-20T0SfEjawJIzt8KcYzyrRPLlCdfUm++X6Ke9xtm4cA1Vwaa4V/SBSSYUtzjiDZcmuqlevt1666Jcm8Pg2NdKg==}
     hasBin: true
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/core@0.14.2':
-    resolution: {integrity: sha512-5WWUCevyzkK7OLiK2XMNUO4J10mCxg3Cn92pkUlgSAhSIk8KXn7T8Y0DlRVmSzpl8Mh05CtA4YpPhUuqbl6ljA==}
-    hasBin: true
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/expo@0.14.1':
-    resolution: {integrity: sha512-c/gtWJmzOMVkCLBnlZRPHXwDVm1IlsVUxgxvgnzWf4jRv0WOFpeIAcHGGlCiryX2eFp7TVI9hKYGB2XoAv5A8A==}
+  '@backtickjs/expo@0.14.3':
+    resolution: {integrity: sha512-6ESkJOXii0//RPvODgcgThUbWYkazPQkGQQXVaXR9ZlgzxFm+FiuJaJR5PxJh6vUpN5RPVZ14IZUKqQe2qkBdA==}
     peerDependencies:
       expo: '*'
 
-  '@backtickjs/expo@0.14.2':
-    resolution: {integrity: sha512-M0Ntueo19EjT2dYXhyL3hCfPtSpLbqwub/TPB9ArO+geEZ7nOZy1Cesz+CCipAaa+9obGwaHA8WvTnedArWcmQ==}
-    peerDependencies:
-      expo: '*'
-
-  '@backtickjs/jsx-react@0.14.1':
-    resolution: {integrity: sha512-bnGpExNJ8Yehh+UhDjXzKefWAzzFqBYeHjVrc2uD29EGFFqn4TqrumyyX6CckdipGkJfoeQHZkGhR+vA2mAZRQ==}
+  '@backtickjs/jsx-react@0.14.3':
+    resolution: {integrity: sha512-3pka7zIbA/IG3xXdVMlUBuY2h0TZzXoH/wwZzRtSEhl24941EQubfg1fIwBFxKMlifsBYJtmD4gl6fkCzYzmbg==}
     peerDependencies:
       '@types/react': ^19.2.18
       react: ^19.2.3
       typescript: ^6.0.3
 
-  '@backtickjs/jsx-react@0.14.2':
-    resolution: {integrity: sha512-1c4o/SuMUefBWbn0eCVwrtxhuxMFMCnjtcZ+FU7MQDWTDw1NmC2vV/ef0d/xyg+CLErNsJjrdafD5iMOJwQJVg==}
-    peerDependencies:
-      '@types/react': ^19.2.18
-      react: ^19.2.3
-      typescript: ^6.0.3
-
-  '@backtickjs/jsx-solid@0.14.1':
-    resolution: {integrity: sha512-DOmLPA9gA/K10WqSkmMyw2MrU86RzIXeMSq+pQlZ9i9UgU5MymhPLKuMeg5paaVnKZ2bTQXMtDfzSnqh2mNMFQ==}
+  '@backtickjs/jsx-solid@0.14.3':
+    resolution: {integrity: sha512-YFldQAKNbflVl+DCkrNHIp1yJyFsrEkqlgygW1KF2gZakpMXhl2LHnZuRTftz7nAoHNzqYNFF2OVBI+2iSx5HQ==}
     peerDependencies:
       solid-js: ^1.9.14
 
-  '@backtickjs/language-plugin@0.14.1':
-    resolution: {integrity: sha512-lAAvNSv/DEXKSixIS0RPh/DU2BG0bipQz3gQcaXs21K9vEliedM4gDSNDZGoagptUmQWPHQx96T53eosewOYhA==}
+  '@backtickjs/language-plugin@0.14.3':
+    resolution: {integrity: sha512-0xw4jkVovt+pOlcvfu7wWTcQ7P7mN+WhTdXtTrTX8vaAXzd7CAN2ICkm2F/5FAFPwz7NiqLJRMujVU/gpG6KUA==}
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/language-plugin@0.14.2':
-    resolution: {integrity: sha512-cbj9WVgxPrlIUCoFr3CBGVfhlYWqSQka43YKHGkQ4n3mNzgG+ccmp7bueht/0Qbwm46UK+v9P9BnseZGfBznBQ==}
+  '@backtickjs/language-service@0.14.3':
+    resolution: {integrity: sha512-IXBwOKhai+/Xg4oQLLm+ZJECDvR/AR0A+KVs1MF4ELplob3NiabuRGrdBbIEcduXMP8y61pfabbL2SxPtoekIg==}
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/language-service@0.14.1':
-    resolution: {integrity: sha512-LZ4QjJdB/KtHJYVb9dqa/Mu1M9Ebv0AvCQIvq9KDRLwzw97RoQD667GQ2Bzx3ceLJMZF1cRv82JEjwggaIw4QQ==}
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/language-service@0.14.2':
-    resolution: {integrity: sha512-AwNqMp5nqgMNXiT63t27Uj2gZq1PqqK+2tRbUQzJ+zGKcUNGaIx+/B8+U9TkWmWbqbx0UaPwQ9/kQxRVgfW+hg==}
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/node-plugin@0.14.2':
-    resolution: {integrity: sha512-nIaW9Jjd4WThxY+4lqTDy99MWbq0mlrl/7OdnVFJf3NGXIgkWGdmE3qDhz0WsI+TKzCp8nt6r2ipYBiOUF4dSw==}
+  '@backtickjs/node-plugin@0.14.3':
+    resolution: {integrity: sha512-3gdc3fwsM/WzThDuMNTNTPjU4poxAOIr7/DH7jVSnhZolF8KXgkpR+sSCVCZxrx4fC6xrk1ac6QbD3XWD9ytrw==}
     engines: {node: '>=22.15'}
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/prettier-plugin@0.14.1':
-    resolution: {integrity: sha512-o5FO/rlZVIhscSd+UMGrOUkENRgwlhLoaQvtuU0PQNrburHWlrh2v+KQyLyMs/byzsz6ZkfB3s/72r858BtdGA==}
+  '@backtickjs/prettier-plugin@0.14.3':
+    resolution: {integrity: sha512-XjB79RvaXR+tOkZdGoVQ9CCQvCpt5rg1JQCy/F/q1M2oQ6I8HIcqbQe0dCy52Xq/G6vsLTg8CV6XxSCNix/+bg==}
     peerDependencies:
       prettier: ^3.0.0
       typescript: ^6.0.3
 
-  '@backtickjs/tsc@0.14.1':
-    resolution: {integrity: sha512-m46MqEG8Uhc9QxBBQhC/oeUAqscNA1W+ddFUAZOO/Wf8j4wh0vwmYGxII6IKzPS0pZScSBGdR97kZZ68yyO6wg==}
+  '@backtickjs/tsc@0.14.3':
+    resolution: {integrity: sha512-j+gyAZfQevGKQYkB5gdOG7j6hKUwQbx0kPdqwKqf1uFoRo1GsxBV7ZmunKcPxY/eCdzSCF6ydI99sJuY0Ln5lg==}
     hasBin: true
     peerDependencies:
       typescript: ^6.0.3
 
-  '@backtickjs/tsc@0.14.2':
-    resolution: {integrity: sha512-4o3f2ojT8Iu3q6pRIZ7Xq4UV7vkH/plc9ahRRymiAO/mYjCWABIaySUCFP2Iv/kaITDE8GY01nFijKQWgI4zYg==}
-    hasBin: true
-    peerDependencies:
-      typescript: ^6.0.3
-
-  '@backtickjs/tspatch-plugin@0.14.1':
-    resolution: {integrity: sha512-F1UlTuSj5EYWYBrUnA4KzhgFmfwmaxjv0j0dmlUDJIaxxq6CNGO2yk5Hrt/n+23LmJE6cCF37lwx3q3Sp6SagA==}
+  '@backtickjs/tspatch-plugin@0.14.3':
+    resolution: {integrity: sha512-S7FK1vRMEJt+ESciuOj9OzIpCJB8o0c1iGQ/fUZ6yrU6xN3WFbRQ4Fuvl5lQkfJvn1+ZqrUCvZKhaZ5tP8rizg==}
     peerDependencies:
       ts-patch: ^4.0.1
       typescript: ^6.0.3
@@ -7589,130 +7547,80 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@backtickjs/bundler@0.14.1(typescript@6.0.3)':
+  '@backtickjs/bundler@0.14.3(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/core': 0.14.1(typescript@6.0.3)
+      '@backtickjs/core': 0.14.3(typescript@6.0.3)
       semver: 7.8.5
     transitivePeerDependencies:
       - typescript
 
-  '@backtickjs/bundler@0.14.2(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/core': 0.14.2(typescript@6.0.3)
-      semver: 7.8.5
-    transitivePeerDependencies:
-      - typescript
-
-  '@backtickjs/compiler@0.14.1(typescript@6.0.3)':
+  '@backtickjs/compiler@0.14.3(typescript@6.0.3)':
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/trace-mapping': 0.3.31
       typescript: 6.0.3
 
-  '@backtickjs/compiler@0.14.2(typescript@6.0.3)':
-    dependencies:
-      '@jridgewell/gen-mapping': 0.3.13
-      '@jridgewell/remapping': 2.3.5
-      '@jridgewell/trace-mapping': 0.3.31
-      typescript: 6.0.3
-
-  '@backtickjs/core@0.14.1(typescript@6.0.3)':
+  '@backtickjs/core@0.14.3(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
-  '@backtickjs/core@0.14.2(typescript@6.0.3)':
-    dependencies:
-      typescript: 6.0.3
-
-  '@backtickjs/expo@0.14.1(expo@58.0.23)':
+  '@backtickjs/expo@0.14.3(expo@58.0.23)':
     dependencies:
       expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-webview@14.0.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
-  '@backtickjs/expo@0.14.2(expo@58.0.23)':
+  '@backtickjs/jsx-react@0.14.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
     dependencies:
-      expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-webview@14.0.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
-
-  '@backtickjs/jsx-react@0.14.1(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/core': 0.14.1(typescript@6.0.3)
+      '@backtickjs/core': 0.14.3(typescript@6.0.3)
       '@types/react': 19.3.0
       react: 19.3.0
       typescript: 6.0.3
 
-  '@backtickjs/jsx-react@0.14.2(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/core': 0.14.2(typescript@6.0.3)
-      '@types/react': 19.3.0
-      react: 19.3.0
-      typescript: 6.0.3
-
-  '@backtickjs/jsx-solid@0.14.1(solid-js@1.9.17)(typescript@6.0.3)':
+  '@backtickjs/jsx-solid@0.14.3(solid-js@1.9.17)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.7
-      '@backtickjs/core': 0.14.1(typescript@6.0.3)
+      '@backtickjs/core': 0.14.3(typescript@6.0.3)
       babel-preset-solid: 1.9.12(@babel/core@7.29.7)(solid-js@1.9.17)
       solid-js: 1.9.17
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  '@backtickjs/language-plugin@0.14.1(typescript@6.0.3)':
+  '@backtickjs/language-plugin@0.14.3(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
       '@volar/language-core': 2.4.28
       typescript: 6.0.3
 
-  '@backtickjs/language-plugin@0.14.2(typescript@6.0.3)':
+  '@backtickjs/language-service@0.14.3(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.2(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
+      '@backtickjs/language-plugin': 0.14.3(typescript@6.0.3)
       '@volar/language-core': 2.4.28
       typescript: 6.0.3
 
-  '@backtickjs/language-service@0.14.1(typescript@6.0.3)':
+  '@backtickjs/node-plugin@0.14.3(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.14.1(typescript@6.0.3)
-      '@volar/language-core': 2.4.28
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
       typescript: 6.0.3
 
-  '@backtickjs/language-service@0.14.2(typescript@6.0.3)':
+  '@backtickjs/prettier-plugin@0.14.3(prettier@3.8.4)(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.2(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.14.2(typescript@6.0.3)
-      '@volar/language-core': 2.4.28
-      typescript: 6.0.3
-
-  '@backtickjs/node-plugin@0.14.2(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.14.2(typescript@6.0.3)
-      typescript: 6.0.3
-
-  '@backtickjs/prettier-plugin@0.14.1(prettier@3.8.4)(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
       prettier: 3.8.4
       typescript: 6.0.3
 
-  '@backtickjs/tsc@0.14.1(typescript@6.0.3)':
+  '@backtickjs/tsc@0.14.3(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.14.1(typescript@6.0.3)
-      '@backtickjs/language-service': 0.14.1(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
+      '@backtickjs/language-plugin': 0.14.3(typescript@6.0.3)
+      '@backtickjs/language-service': 0.14.3(typescript@6.0.3)
       '@volar/typescript': 2.4.28
       typescript: 6.0.3
 
-  '@backtickjs/tsc@0.14.2(typescript@6.0.3)':
+  '@backtickjs/tspatch-plugin@0.14.3(ts-patch@4.0.1)(typescript@6.0.3)':
     dependencies:
-      '@backtickjs/compiler': 0.14.2(typescript@6.0.3)
-      '@backtickjs/language-plugin': 0.14.2(typescript@6.0.3)
-      '@backtickjs/language-service': 0.14.2(typescript@6.0.3)
-      '@volar/typescript': 2.4.28
-      typescript: 6.0.3
-
-  '@backtickjs/tspatch-plugin@0.14.1(ts-patch@4.0.1)(typescript@6.0.3)':
-    dependencies:
-      '@backtickjs/compiler': 0.14.1(typescript@6.0.3)
+      '@backtickjs/compiler': 0.14.3(typescript@6.0.3)
       ts-patch: 4.0.1
       typescript: 6.0.3
 
