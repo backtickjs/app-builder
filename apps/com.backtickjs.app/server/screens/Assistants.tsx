@@ -1,4 +1,4 @@
-import { prelude } from "@backtickjs/core";
+import { prelude, runtime } from "@backtickjs/core";
 import { connectionsOf } from "../account.js";
 import { assistantIds, assistants } from "../components/assistants.js";
 import type { Assistant } from "../components/assistants.js";
@@ -22,9 +22,6 @@ const cs = prelude`
     View,
   } from "react-native";
 `;
-
-// The home's own origin, where the screen's requests go.
-const home = process.env.BACKTICK_HOME_ORIGIN!;
 
 const styles = cs`StyleSheet.create({
   screen: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
@@ -69,9 +66,12 @@ const AssistantsScreen = cs`(props: {
     const before = assistant;
     setAssistant(id);
     void selectionAsync();
-    const response = await fetch($home + "/assistants/" + id + "/choose", {
-      method: "POST",
-    }).catch(() => null);
+    const response = await fetch(
+      $runtime.origin + "/assistants/" + id + "/choose",
+      {
+        method: "POST",
+      },
+    ).catch(() => null);
     if (response === null || !response.ok) {
       setAssistant(before);
       Alert.alert("Couldn't choose " + $assistants[id].name, "Try again.");
@@ -104,7 +104,7 @@ const AssistantsScreen = cs`(props: {
         style: "destructive",
         onPress: async () => {
           const response = await fetch(
-            $home + "/assistants/" + id + "/disconnect",
+            $runtime.origin + "/assistants/" + id + "/disconnect",
             { method: "POST" },
           ).catch(() => null);
           if (response === null || !response.ok) {

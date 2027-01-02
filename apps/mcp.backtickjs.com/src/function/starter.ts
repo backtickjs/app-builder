@@ -52,7 +52,7 @@ const FetchedScreen = cs\`({ id, url }: { id: string; url: string }) => {
   return use($screens.get(id)!);
 }\`;
 
-const App = cs\`({ origin }: { origin: string }) => (
+const App = cs\`() => (
   <NavigationIndependentTree>
     <NavigationContainer>
       <$Navigator.Navigator
@@ -69,9 +69,7 @@ const App = cs\`({ origin }: { origin: string }) => (
         }}
       >
         <$Navigator.Screen name="Recipes" options={{ title: "Recipes" }}>
-          {({ route }) => (
-            <$FetchedScreen id={route.key} url={origin + "/recipes"} />
-          )}
+          {({ route }) => <$FetchedScreen id={route.key} url="/recipes" />}
         </$Navigator.Screen>
         <$Navigator.Screen
           name="Recipe"
@@ -80,7 +78,7 @@ const App = cs\`({ origin }: { origin: string }) => (
           {({ route }) => (
             <$FetchedScreen
               id={route.key}
-              url={origin + "/recipe/" + route.params.id}
+              url={"/recipe/" + route.params.id}
             />
           )}
         </$Navigator.Screen>
@@ -131,10 +129,7 @@ const app = new Hono();
 
 const render = createRender();
 
-app.get("/", (context) => {
-  const origin = new URL(context.req.url).origin;
-  return render(context.req.raw, cs\`<$App origin={$origin} />\`);
-});
+app.get("/", (context) => render(context.req.raw, cs\`<$App />\`));
 app.get("/recipes", (context) =>
   render(context.req.raw, cs\`<$RecipeList recipes={$recipes} />\`),
 );

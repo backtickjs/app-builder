@@ -46,23 +46,17 @@ const screens = cs`new Map<string, Promise<ReactNode>>()`;
 // Each shown screen's way to fetch itself again, by its route's key.
 const refetches = cs`new Map<string, () => void>()`;
 
-const fetchScreen = cs`(url: string) =>
-  $runtime
-    .fetch<ReactNode>(url)
-    .then((response) => response.text())
-    .then((bundle) => $runtime.exec(bundle))`;
-
 const FetchedScreen = cs`({ id, url }: { id: string; url: string }) => {
   const [, setFetches] = useState(0);
   useEffect(() => {
     $refetches.set(id, () => {
-      $screens.set(id, $fetchScreen(url));
+      $screens.set(id, $runtime.load<ReactNode>(url));
       setFetches((fetches) => fetches + 1);
     });
     return () => void $refetches.delete(id);
   }, [id, url]);
   if (!$screens.has(id)) {
-    $screens.set(id, $fetchScreen(url));
+    $screens.set(id, $runtime.load<ReactNode>(url));
   }
   return use($screens.get(id)!);
 }`;
@@ -76,19 +70,16 @@ export const useReloadScreen = cs`() => {
 }`;
 
 // An app, as the phone opens it: its `/`, with a runtime of its own, so no
-// two apps share what they make.
-const openApp = cs`async (appId: string): Promise<ReactNode> => {
-  const app = $runtime.create();
-  const response = await app.fetch<ReactNode>(
-    "https://" + appId + ".backtickjs.app/",
-  );
-  return app.exec(await response.text());
-}`;
+// two apps share what they make, at the app's origin.
+const openApp = cs`(appId: string) =>
+  $runtime
+    .create({ origin: "https://" + appId + ".backtickjs.app" })
+    .load<ReactNode>("/")`;
 
 // An app's first screen is its preview on the home's card: captured at the
 // first touch, before it changes anything, or once it has had a moment to
 // draw. Once per open; a capture that fails is only logged.
-const savePreview = cs`async (origin: string, appId: string) => {
+const savePreview = cs`async (appId: string) => {
   const { width, height } = Dimensions.get("window");
   const base64 = await captureScreen({
     format: "jpg",
@@ -98,25 +89,20 @@ const savePreview = cs`async (origin: string, appId: string) => {
     result: "base64",
   });
   const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-  const response = await fetch(origin + "/apps/" + appId + "/preview", {
-    method: "POST",
-    headers: { "content-type": "image/jpeg" },
-    body: bytes,
-  });
+  const response = await fetch(
+    $runtime.origin + "/apps/" + appId + "/preview",
+    {
+      method: "POST",
+      headers: { "content-type": "image/jpeg" },
+      body: bytes,
+    },
+  );
   if (!response.ok) {
     throw new Error("The home answered " + response.status + ".");
   }
 }`;
 
-const AppScreen = cs`({
-  id,
-  appId,
-  origin,
-}: {
-  id: string;
-  appId: string;
-  origin: string;
-}) => {
+const AppScreen = cs`({ id, appId }: { id: string; appId: string }) => {
   if (!$screens.has(id)) {
     $screens.set(id, $openApp(appId));
   }
@@ -127,10 +113,10 @@ const AppScreen = cs`({
       return;
     }
     captured.current = true;
-    $savePreview(origin, appId).catch((error: unknown) =>
+    $savePreview(appId).catch((error: unknown) =>
       console.warn("Saving the preview failed:", error),
     );
-  }, [origin, appId]);
+  }, [appId]);
   useEffect(() => {
     const timer = setTimeout(capture, 2000);
     return () => clearTimeout(timer);
@@ -186,9 +172,10 @@ const appIdOf = cs`(url: string): string | undefined => {
 }`;
 
 // The home, on its paper, with its status bar: the user's apps, an app's
-// source from its sheet, and the apps themselves, each screen fetched from the home's server at `origin`. A link
-// into the phone naming an app opens it over the apps, one at a time.
-export const HomeNavigator = cs`({ origin }: { origin: string }) => {
+// source from its sheet, and the apps themselves, each screen fetched from
+// the home's server. A link into the phone naming an app opens it over the
+// apps, one at a time.
+export const HomeNavigator = cs`() => {
   const colors = $useColors();
   const navigation = useNavigationContainerRef<Screens>();
   const follow = useCallback(
@@ -232,15 +219,13 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
             }}
           >
             <$Navigator.Screen name="Apps">
-              {({ route }) => (
-                <$FetchedScreen id={route.key} url={origin + "/apps"} />
-              )}
+              {({ route }) => <$FetchedScreen id={route.key} url="/apps" />}
             </$Navigator.Screen>
             <$Navigator.Screen name="Source">
               {({ route }) => (
                 <$FetchedScreen
                   id={route.key}
-                  url={origin + "/source/" + route.params.id}
+                  url={"/source/" + route.params.id}
                 />
               )}
             </$Navigator.Screen>
@@ -257,7 +242,7 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
               }}
             >
               {({ route }) => (
-                <$FetchedScreen id={route.key} url={origin + "/assistants"} />
+                <$FetchedScreen id={route.key} url="/assistants" />
               )}
             </$Navigator.Screen>
             {/* Sheets over the apps, fetched as they open, so each shows
@@ -281,9 +266,7 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
                   </$SheetLayout>
                 )}
               >
-                {({ route }) => (
-                  <$FetchedScreen id={route.key} url={origin + "/new"} />
-                )}
+                {({ route }) => <$FetchedScreen id={route.key} url="/new" />}
               </$Navigator.Screen>
               <$Navigator.Screen
                 name="Edit"
@@ -302,7 +285,7 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
                 {({ route }) => (
                   <$FetchedScreen
                     id={route.key}
-                    url={origin + "/apps/" + route.params.id + "/edit"}
+                    url={"/apps/" + route.params.id + "/edit"}
                   />
                 )}
               </$Navigator.Screen>
@@ -319,17 +302,13 @@ export const HomeNavigator = cs`({ origin }: { origin: string }) => {
                 )}
               >
                 {({ route }) => (
-                  <$FetchedScreen id={route.key} url={origin + "/account"} />
+                  <$FetchedScreen id={route.key} url="/account" />
                 )}
               </$Navigator.Screen>
             </$Navigator.Group>
             <$Navigator.Screen name="App">
               {({ route }) => (
-                <$AppScreen
-                  id={route.key}
-                  appId={route.params.appId}
-                  origin={origin}
-                />
+                <$AppScreen id={route.key} appId={route.params.appId} />
               )}
             </$Navigator.Screen>
           </$Navigator.Navigator>

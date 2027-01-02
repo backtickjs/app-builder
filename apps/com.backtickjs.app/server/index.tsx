@@ -43,10 +43,7 @@ app.use(async (context, next) => {
 });
 
 // The home as the phone opens it: its stack of screens.
-app.get("/", (context) => {
-  const origin = new URL(context.req.url).origin;
-  return render(context.req.raw, cs`<$HomeNavigator origin={$origin} />`);
-});
+app.get("/", (context) => render(context.req.raw, cs`<$HomeNavigator />`));
 
 // The user's apps.
 app.get("/apps", (context) =>

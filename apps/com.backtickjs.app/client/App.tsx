@@ -14,7 +14,7 @@ const homeOrigin = "https://app.backtickjs.com";
 // each time it loads, so nothing of a signed-out user is kept. The session's
 // token is attached below JavaScript.
 async function openHome(): Promise<ReactNode> {
-  return runtime.create().load<ReactNode>(`${homeOrigin}/`);
+  return runtime.create({ origin: homeOrigin }).load<ReactNode>("/");
 }
 
 // The Backtick app: its home, drawn from its server afresh at each sign-in

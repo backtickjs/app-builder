@@ -1,4 +1,4 @@
-import { prelude } from "@backtickjs/core";
+import { prelude, runtime } from "@backtickjs/core";
 import { useColors } from "./look.js";
 import { Button } from "./Button.js";
 import { Sheet, sheetStyles } from "./Sheet.js";
@@ -9,9 +9,6 @@ const cs = prelude`
   import { Link, StackActions, useNavigation } from "@react-navigation/native";
   import { Alert, StyleSheet, Text, View } from "react-native";
 `;
-
-// The home's own origin, where its sheet's requests go.
-const home = process.env.BACKTICK_HOME_ORIGIN!;
 
 const styles = cs`StyleSheet.create({
   details: { marginTop: 14, marginBottom: 22, gap: 6 },
@@ -43,7 +40,7 @@ export const AppSheet = cs`(props: {
           // The home's own server deletes it, then the apps load again.
           onPress: async () => {
             onClose();
-            await fetch($home + "/apps/" + app.id + "/delete", {
+            await fetch($runtime.origin + "/apps/" + app.id + "/delete", {
               method: "POST",
             });
             onDelete();
