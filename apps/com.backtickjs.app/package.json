@@ -42,10 +42,10 @@
     "screenshots": "python3 -m http.server 5199 -d store"
   },
   "dependencies": {
-    "@backtickjs/bundler": "0.14.3",
-    "@backtickjs/core": "0.14.3",
-    "@backtickjs/expo": "0.14.3",
-    "@backtickjs/jsx-react": "0.14.3",
+    "@backtickjs/bundler": "0.14.5",
+    "@backtickjs/core": "0.14.5",
+    "@backtickjs/expo": "0.14.5",
+    "@backtickjs/jsx-react": "0.14.5",
     "@expo/ui": "~58.0.27",
     "@expo/vector-icons": "^15.1.1",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -140,9 +140,9 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@backtickjs/prettier-plugin": "0.14.3",
-    "@backtickjs/tsc": "0.14.3",
-    "@backtickjs/tspatch-plugin": "0.14.3",
+    "@backtickjs/prettier-plugin": "0.14.5",
+    "@backtickjs/tsc": "0.14.5",
+    "@backtickjs/tspatch-plugin": "0.14.5",
     "@testing-library/react-native": "14.1.0",
     "@types/node": "^25.9.1",
     "@types/react": "19.3.0",
