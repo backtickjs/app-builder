@@ -27,7 +27,7 @@ The database's schema is in `supabase/migrations/`, at the repo's root, shared w
 
 An error stops the save; a warning, such as a regex escaped as if in a string, goes back with the saved version.
 
-An app is a Hono server whose routes answer with `render()` from `@backtickjs/bundler`; its default export is the server, which `save_app` checks. The app is one screen, its `/`: a React Navigation stack whose pages are the server's other routes, each fetched with `$runtime` as it opens (the starter, `src/function/starter.ts`). Each save stores the version's source and its release, the app compiled and bundled into one module (`sandbox/src/compile.ts`), in `versions.compiled`. Nothing here answers the phone: it opens an app at the app's own host, `https://<id>.backtickjs.app/<path>`, whose Worker (`apps/backtickjs.app`) runs the latest release.
+An app is a Hono server whose routes answer with `render()` from `@backtickjs/bundler`; its default export is the server, which `save_app` checks. The app is one screen, its `/`: a React Navigation stack whose first page comes with it, and whose others are the server's other routes, each fetched with `$runtime` as it opens (the starter, `src/function/starter.ts`). Each save stores the version's source and its release, the app compiled and bundled into one module (`sandbox/src/compile.ts`), in `versions.compiled`. Nothing here answers the phone: it opens an app at the app's own host, `https://<id>.backtickjs.app/<path>`, whose Worker (`apps/backtickjs.app`) runs the latest release.
 
 ## Setting up
 

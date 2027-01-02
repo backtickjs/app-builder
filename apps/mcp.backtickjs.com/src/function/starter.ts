@@ -4,8 +4,9 @@ export const starter = `// A Backtick app:
 // 1. Import what the phone provides in the \`prelude\`.
 // 2. A splice \`$\` marks a value of this file crossing into a client script cs\`...\`
 // 3. Use + over template literals: a backtick ends the client script.
-// 4. Navigate with React Navigation: each screen in App shows a route of this
-//    server, with <FetchedScreen>, and opens with StackActions.push.
+// 4. Navigate with React Navigation: the first screen in App comes with \`/\`.
+//    Each other one shows a route of this server, with <FetchedScreen>, and
+//    opens with StackActions.push.
 
 import { createRender } from "@backtickjs/bundler";
 import { prelude, runtime } from "@backtickjs/core";
@@ -52,7 +53,7 @@ const FetchedScreen = cs\`({ id, url }: { id: string; url: string }) => {
   return use($screens.get(id)!);
 }\`;
 
-const App = cs\`() => (
+const App = cs\`({ home }: { home: ReactNode }) => (
   <NavigationIndependentTree>
     <NavigationContainer>
       <$Navigator.Navigator
@@ -69,7 +70,7 @@ const App = cs\`() => (
         }}
       >
         <$Navigator.Screen name="Recipes" options={{ title: "Recipes" }}>
-          {({ route }) => <$FetchedScreen id={route.key} url="/recipes" />}
+          {() => home}
         </$Navigator.Screen>
         <$Navigator.Screen
           name="Recipe"
@@ -129,10 +130,10 @@ const app = new Hono();
 
 const render = createRender();
 
-app.get("/", (context) => render(context.req.raw, cs\`<$App />\`));
-app.get("/recipes", (context) =>
-  render(context.req.raw, cs\`<$RecipeList recipes={$recipes} />\`),
-);
+app.get("/", (context) => {
+  const home = cs\`<$RecipeList recipes={$recipes} />\`;
+  return render(context.req.raw, cs\`<$App home={$home} />\`);
+});
 app.get("/recipe/:id", (context) => {
   const recipe = recipes.find((each) => each.id === context.req.param("id"));
   if (!recipe) {

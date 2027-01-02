@@ -162,8 +162,7 @@ if (signingKey === undefined) {
   console.log("skip the phone's fetches: BACKTICK_SIGNING_JWK isn't set");
 } else {
   await open("the app's screen", id, "/", 200);
-  await open("a page", id, "/recipes", 200);
-  await open("another page", id, "/recipe/pancakes", 200);
+  await open("a page", id, "/recipe/pancakes", 200);
   await open("a missing page", id, "/recipe/nowhere", 404);
   await open("a phone without the modules", id, "/", 406, { modules: {} });
   await open("no token", id, "/", 401, { signed: false });

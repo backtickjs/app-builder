@@ -41,6 +41,10 @@ type Screens = {
 
 const Navigator = cs`createNativeStackNavigator<Screens>()`;
 
+// The apps, with a key of their own, not a random one: React may start the
+// first render over while it waits, and a new key would fetch them again.
+const firstState = cs`({ routes: [{ key: "apps", name: "Apps" }] })`;
+
 const screens = cs`new Map<string, Promise<ReactNode>>()`;
 
 // Each shown screen's way to fetch itself again, by its route's key.
@@ -202,6 +206,7 @@ export const HomeNavigator = cs`() => {
       <NavigationIndependentTree>
         <NavigationContainer
           ref={navigation}
+          initialState={$firstState}
           onReady={() => void Linking.getInitialURL().then(follow)}
         >
           <$Navigator.Navigator

@@ -99,7 +99,7 @@ async function release(source: string, name: string) {
 describe("a release", () => {
   it("answers each route with its screen, bundled for the phone", async () => {
     const open = await release(starter, "release-starter");
-    for (const path of ["/", "/recipes", "/recipe/pancakes"]) {
+    for (const path of ["/", "/recipe/pancakes"]) {
       const answer = await open(path, phone);
       assert.equal(answer.status, 200);
       assert.equal(answer.headers.get("content-type"), "text/javascript");
